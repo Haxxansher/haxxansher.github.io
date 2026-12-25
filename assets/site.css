@@ -1,0 +1,188 @@
+/* Rai Hassan Raza Sher - site styles
+   Colours come from the Lahore High Court: sky, brick, and the black gown. */
+:root{
+  color-scheme:light;
+  --sky:#cfe4f5; --brick:#8f3423; --brick-deep:#6b2417; --gown:#15120f;
+  --white:#fff; --soft:#5a534d; --line:#d9d3cd;
+  --latin:"Anek Latin","Segoe UI",system-ui,sans-serif;
+  --urdu:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Urdu Typesetting",serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--white);color:var(--gown);font:400 17px/1.6 var(--latin);overflow-x:clip}
+h1,h2,h3{font-weight:650;line-height:1.08;margin:0;text-wrap:balance}
+h1,h2{font-stretch:112%;letter-spacing:-.015em}
+h2{font-size:clamp(30px,4.6vw,46px)}
+h3{font-size:21px;line-height:1.25}
+p{margin:0;max-width:66ch}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--gown);outline-offset:3px}
+.wrap{max-width:1200px;margin-inline:auto;padding-inline:20px}
+.band{padding-block:clamp(56px,8vw,104px)}
+.skip{position:absolute;top:-99px;inset-inline-start:12px}.skip:focus{top:12px;background:#fff;padding:10px;z-index:9}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 24px;border:2px solid var(--gown);background:var(--gown);color:#fff;font:600 17px/1.2 var(--latin);text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--brick-deep);border-color:var(--brick-deep)}
+.btn.line{background:transparent;color:var(--gown)}
+.btn.line:hover{background:var(--gown);border-color:var(--gown);color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+
+/* Header */
+.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;min-height:68px}
+.brand{margin-inline-end:auto;text-decoration:none;line-height:1.2;font-weight:650;font-size:18px}
+.brand span{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+.links{display:none;gap:26px}
+.links a,.lang{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.links a:hover,.lang:hover{text-decoration:underline}
+.lang{font-weight:600}.lang[lang=ur]{font-family:var(--urdu);line-height:2}
+.menu{position:relative}
+.menu summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.menu summary::-webkit-details-marker{display:none}
+.menu div{position:absolute;inset-inline-end:0;top:56px;width:min(280px,84vw);background:#fff;border:1px solid var(--gown);padding:8px 18px}
+.menu div a{display:block;padding:12px 0;text-decoration:none;border-bottom:1px solid var(--line)}
+.menu div a:last-child{border:0}
+@media(min-width:940px){.links{display:flex}.menu{display:none}}
+
+/* Hero */
+.hero{background:var(--sky);overflow:hidden}
+.hero .wrap{display:grid;gap:28px;padding-top:44px}
+.hero h1{font-size:clamp(42px,8.2vw,88px);line-height:.98;font-weight:700}
+.role{font-size:clamp(20px,2.6vw,27px);line-height:1.3;margin-top:16px;font-weight:500}
+.hero .say{font-size:19px;margin:16px 0 26px;max-width:46ch}
+.facts{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 28px;font-size:16px}
+.arch{display:block;width:min(100%,440px);margin:0 auto -4px}
+@media(min-width:860px){
+  .hero .wrap{grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);align-items:end;padding-top:56px;gap:48px}
+  .hero .txt{align-self:center;padding-bottom:56px}
+  .arch{width:100%;max-width:470px}
+}
+
+/* Enquiry */
+.ask .wrap{display:grid;gap:36px}
+.ask .intro{margin-top:14px}
+.picks{border:0;margin:26px 0 0;padding:0}
+.picks legend{position:absolute;clip-path:inset(50%)}
+.picks label{display:flex;align-items:center;gap:14px;min-height:58px;padding:10px 0;border-top:1px solid var(--line);font-weight:600;font-size:19px;cursor:pointer}
+.picks label:last-child{border-bottom:1px solid var(--line)}
+.picks input{appearance:none;flex:none;width:22px;height:22px;margin:0;border:2px solid var(--gown);border-radius:50%}
+.picks input:checked{border:7px solid var(--brick)}
+.picks label:has(:checked){color:var(--brick)}
+form.card{background:var(--brick);color:#fff;padding:clamp(22px,4vw,40px);display:grid;gap:18px;align-content:start}
+form.card h3{font-size:26px}
+.ready{background:var(--brick-deep);padding:16px 18px;min-height:86px}
+.ready b{display:block}
+.field{display:grid;gap:6px;font-weight:600}
+.field input,.field textarea{width:100%;font:400 17px/1.5 var(--latin);padding:12px 14px;min-height:50px;border:0;border-radius:0;background:#fff;color:var(--gown)}
+form.card :focus-visible{outline-color:#fff}
+.two{display:grid;gap:18px}
+@media(min-width:620px){.two{grid-template-columns:1fr 1fr}}
+form.card .btn{width:100%}
+form.card .btn:hover{background:#fff;border-color:#fff;color:var(--gown)}
+.fine{font-size:15px;line-height:1.5}
+@media(min-width:940px){.ask .wrap{grid-template-columns:1fr 1.05fr;gap:72px}}
+
+/* Practice index */
+.areas{background:var(--gown);color:#fff}
+.areas .head{display:grid;gap:16px;margin-bottom:36px}
+.index{display:grid;column-gap:56px}
+.index a{display:block;padding:22px 0;border-top:1px solid #4a443e;text-decoration:none}
+.index a:hover h3{text-decoration:underline;text-decoration-color:var(--sky);text-decoration-thickness:2px}
+.index h3{color:var(--sky);margin-bottom:6px}
+.index p{font-size:16.5px;color:#e6e1dc}
+.areas :focus-visible{outline-color:var(--sky)}
+@media(min-width:760px){.index{grid-template-columns:1fr 1fr}.areas .head{grid-template-columns:1fr 1fr;align-items:end}}
+@media(min-width:1080px){.index{grid-template-columns:repeat(3,1fr)}}
+
+/* Overseas */
+.abroad .wrap{display:grid;gap:40px}
+.abroad .intro{margin-top:14px}.abroad .btns{margin-top:26px}
+.clock{margin-top:26px;font-size:18px}.clock b{display:block;font-size:clamp(40px,6vw,60px);line-height:1.1;font-stretch:112%;font-variant-numeric:tabular-nums;color:var(--brick)}
+.steps{list-style:none;counter-reset:s;margin:0;padding:0}
+.steps li{counter-increment:s;display:grid;grid-template-columns:52px 1fr;padding:24px 0;border-top:1px solid var(--line)}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s);font-size:30px;line-height:1;font-weight:650;color:var(--brick)}
+.steps h3{margin-bottom:6px}
+@media(min-width:900px){.abroad .wrap{grid-template-columns:1fr 1fr;gap:72px}}
+
+/* About, FAQ, office */
+.about{background:var(--sky)}
+.about .wrap{display:grid;gap:24px}
+.about p+p{margin-top:16px}
+@media(min-width:900px){.about .wrap{grid-template-columns:1fr 1.5fr;gap:72px}}
+.about p{font-size:20px;line-height:1.55}
+.faq .wrap{display:grid;gap:28px}
+.faq details{border-top:1px solid var(--line)}.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;padding:18px 0;font-weight:600;font-size:19px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:26px;line-height:1;color:var(--brick)}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{padding-bottom:22px}
+@media(min-width:900px){.faq .wrap{grid-template-columns:1fr 1.5fr;gap:72px}}
+.office{background:var(--brick);color:#fff}
+.office .wrap{display:grid;gap:32px}
+.office address{font-style:normal;font-size:clamp(24px,3.4vw,34px);line-height:1.3;font-weight:600;margin-top:18px}
+.office p{margin-top:16px}
+.office dl{margin:0;display:grid;gap:0}
+.office dl div{padding:16px 0;border-top:1px solid #b96c5c}
+.office dl div:last-child{border-bottom:1px solid #b96c5c}
+.office dt{font-size:16px}.office dd{margin:0;font-size:20px;font-weight:600;overflow-wrap:anywhere}
+.office :focus-visible{outline-color:#fff}
+.office .btn{margin-top:24px}
+.office .btn:hover{background:#fff;border-color:#fff;color:var(--gown)}
+@media(min-width:900px){.office .wrap{grid-template-columns:1.2fr 1fr;gap:72px}}
+
+/* Topic pages */
+.lead{background:var(--sky);padding-block:clamp(40px,6vw,80px)}
+.crumb{font-size:16px;margin-bottom:22px}
+.lead h1{font-size:clamp(36px,6vw,64px);max-width:18ch}
+.lead p.say{font-size:20px;line-height:1.5;margin:20px 0 28px;max-width:58ch}
+.cols{display:grid;gap:48px}
+@media(min-width:960px){.cols{grid-template-columns:minmax(0,1fr) 330px;gap:80px;align-items:start}}
+.text section+section{margin-top:52px}
+.text h2{font-size:clamp(25px,3vw,33px);margin-bottom:16px}
+.text p+p{margin-top:14px}
+.text ul{margin:0;padding:0;list-style:none}
+.text li{padding:13px 0;border-top:1px solid var(--line);max-width:66ch}
+.text li:last-child{border-bottom:1px solid var(--line)}
+.side{border-top:6px solid var(--brick);padding-top:20px}
+.side img{display:block;width:100%;height:auto;margin-bottom:18px}
+.side p{margin-top:8px}.side .btn{width:100%;margin-top:18px}
+.urdu-block{background:var(--sky);padding:clamp(22px,4vw,38px)}
+
+/* Urdu */
+[lang=ur]{font-family:var(--urdu);line-height:2.25;letter-spacing:0}
+[lang=ur] h1,[lang=ur] h2,[lang=ur] h3,h2[lang=ur]{line-height:1.95;letter-spacing:0;font-weight:700}
+html[lang=ur] body{font-size:17px;line-height:2.25;font-family:var(--urdu)}
+html[lang=ur] .hero h1{font-size:clamp(38px,6.6vw,68px);line-height:1.9}
+html[lang=ur] h2{font-size:clamp(27px,3.8vw,38px)}
+html[lang=ur] .role{line-height:2.1;margin-top:0}
+html[lang=ur] .btn,html[lang=ur] .field input,html[lang=ur] .field textarea,html[lang=ur] .brand,html[lang=ur] .links,html[lang=ur] .menu{font-family:var(--urdu);line-height:2}
+html[lang=ur] .hero .say,html[lang=ur] .about p,html[lang=ur] .faq summary,html[lang=ur] .picks label{line-height:2.2}
+html[lang=ur] .fine{line-height:2.1}
+.ltr{direction:ltr;unicode-bidi:isolate;font-family:var(--latin)}
+
+/* Footer and phone bar */
+footer{background:var(--gown);color:#e6e1dc;padding-block:44px 48px;font-size:16px}
+footer .wrap{display:grid;gap:20px}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 24px}
+footer nav a{min-height:44px;display:inline-flex;align-items:center}
+footer :focus-visible{outline-color:var(--sky)}
+.bar{position:fixed;inset:auto 0 0;z-index:6;display:grid;grid-template-columns:1.5fr 1fr;background:var(--gown);padding-bottom:env(safe-area-inset-bottom)}
+.bar a{min-height:56px;display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;font-weight:600}
+.bar a+a{border-inline-start:1px solid #4a443e}
+@media(max-width:859px){footer{padding-bottom:110px}}
+@media(min-width:860px){.bar{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Urdu details and small phones */
+[lang=en]{font-family:var(--latin)}
+html[lang=ur] .office address{line-height:2}
+html[lang=ur] .steps li::before{font-family:var(--latin)}
+@media(max-width:620px){
+  .hero .wrap{padding-top:32px;gap:22px}
+  .hero .say{margin:12px 0 20px;font-size:18px}
+  .hero .btn{padding-inline:15px;font-size:16px;flex:1 1 auto}
+  .hero .btns{gap:8px}
+  .hero .facts{display:none}
+}
