@@ -1,0 +1,6 @@
+# Netlify project for the question assistant only. Set the base directory to "assistant".
+[build]
+  publish = "public"
+
+[functions]
+  directory = "netlify/functions"

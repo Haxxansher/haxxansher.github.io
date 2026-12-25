@@ -30,3 +30,9 @@
     tick(); setInterval(tick, 15000);
   }
 }
+
+// Question assistant. Off until its address is filled in, e.g. 'https://NAME.netlify.app/api/ask'.
+{
+  const ASSISTANT = '';
+  if (ASSISTANT) import(new URL('assistant.js', document.currentScript.src)).then(m => m.start(ASSISTANT));
+}
