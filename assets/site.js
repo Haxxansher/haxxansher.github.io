@@ -31,8 +31,8 @@
   }
 }
 
-// Question assistant. Off until its address is filled in, e.g. 'https://NAME.netlify.app/api/ask'.
+// Question assistant. Make ASSISTANT empty to turn it off.
 {
-  const ASSISTANT = '';
+  const ASSISTANT = 'https://nimble-cajeta-229ba1.netlify.app/api/ask';
   if (ASSISTANT) import(new URL('assistant.js', document.currentScript.src)).then(m => m.start(ASSISTANT));
 }
