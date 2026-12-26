@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>Property Transfer Cost Calculator, Punjab | Rai Hassan Raza Sher</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Estimate stamp duty, registration, TMA, PLRA and withholding tax on a property sale, gift or inheritance in Punjab, tax year 2027.">
+<link rel="canonical" href="https://haxxansher.github.io/property-calculator/"><link rel="alternate" hreflang="en" href="https://haxxansher.github.io/property-calculator/"><link rel="alternate" hreflang="ur" href="https://haxxansher.github.io/ur/property-calculator/"><link rel="alternate" hreflang="x-default" href="https://haxxansher.github.io/property-calculator/">
+<meta property="og:type" content="website"><meta property="og:title" content="Property Transfer Cost Calculator, Punjab | Rai Hassan Raza Sher"><meta property="og:description" content="Estimate stamp duty, registration, TMA, PLRA and withholding tax on a property sale, gift or inheritance in Punjab, tax year 2027."><meta property="og:url" content="https://haxxansher.github.io/property-calculator/"><meta property="og:image" content="https://haxxansher.github.io/assets/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#cfe4f5">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,300..800&amp;family=Noto+Nastaliq+Urdu:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pages.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://haxxansher.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Property transfer calculator", "item": "https://haxxansher.github.io/property-calculator/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../">Rai Hassan Raza Sher<span>Advocate High Court, Lahore</span></a>
+<nav class="links" aria-label="Main"><a href="../#practice">Practice areas</a><a href="../overseas/">Overseas clients</a><a href="../#about">About</a><a href="../contact/">Contact</a></nav>
+<a class="lang" lang="ur" hreflang="ur" href="../ur/property-calculator/">اردو</a>
+<details class="menu"><summary>Menu</summary><div><a href="../#practice">Practice areas</a><a href="../overseas/">Overseas clients</a><a href="../#about">About</a><a href="../contact/">Contact</a></div></details>
+</div></header>
+<main id="main">
+<section class="lead short"><div class="wrap"><p class="crumb"><a href="../">Home</a> / Property transfer calculator</p><h1>Property transfer cost calculator</h1><p class="say">An estimate for Punjab, tax year 2027 (1 July 2026 to 30 June 2027). Rates last checked <time datetime="2026-12-27">27 December 2026</time>.</p></div></section>
+<div class="band"><div class="wrap">
+<noscript><p class="note">The calculator needs JavaScript. Please switch it on, or contact the office.</p></noscript>
+<div class="calc">
+<form id="calc" novalidate autocomplete="off">
+<fieldset><legend>Type of transaction</legend><div class="choices"><label><input type="radio" name="txn" value="sale" checked>Sale</label><label><input type="radio" name="txn" value="gift_heir">Gift to a legal heir</label><label><input type="radio" name="txn" value="gift_nonheir">Gift to a non-heir</label><label><input type="radio" name="txn" value="inheritance">Inheritance</label></div></fieldset>
+<label><span class="label">Type of property</span><select id="propType"><option value="plot">Plot</option><option value="house" selected>House</option><option value="building">Building</option><option value="flat">Flat or apartment</option><option value="commercial">Commercial</option></select></label>
+<div><label class="label" for="value">Value of the property (rupees)</label><input type="text" id="value" inputmode="numeric" dir="ltr" value="1,00,00,000" aria-describedby="valueWords valueHint"><p class="hint" id="valueWords"></p><p class="hint" id="valueHint">Use the higher of the DC rate and the FBR valuation for your area.</p></div>
+<fieldset id="filerBlock"><legend>Filer status</legend><div class="choices"><label><input type="radio" name="filer" value="filer" checked>Filer (on the Active Taxpayers List)</label><label><input type="radio" name="filer" value="nonfiler">Non-filer</label></div><p class="hint">The choice applies to both sides. If one side is a filer and the other is not, read each side’s figure under that side’s own status.</p></fieldset>
+<p class="note" id="exemptNote" hidden>This estimate treats a gift to a legal heir and an inheritance transfer as exempt from withholding tax under sections 236C and 236K.</p>
+<div id="penaltyBlock"><label class="check"><input type="checkbox" id="mapPenalty"><span>Add the 2% map penalty</span></label><p class="hint">For a constructed property whose map is not registered with the Sub-Registrar. It is worked out on the land share only.</p>
+<div id="shareField" hidden><label><span class="label">Land share of the total value (%)</span><input type="text" id="plotShare" inputmode="numeric" dir="ltr" maxlength="3" value="40"></label><p class="hint">40% is only a working figure. Confirm the land value locally.</p></div></div>
+</form>
+<section class="result" aria-labelledby="resultHead"><h2 id="resultHead">Estimated grand total</h2>
+<div aria-live="polite"><p class="total" id="total"></p><p class="words" id="totalWords"></p></div>
+<div id="parties"></div>
+<div class="note"><p><strong>This is an estimate, not a demand or an assessment.</strong> Rates change with each Finance Act and can differ by area. Confirm the figures with the Sub-Registrar and FBR before you pay.</p>
+<p><strong>Non-filers:</strong> the position on the higher rates is not fully settled. Confirm with FBR before you act. If you are a non-resident Pakistani, ask whether a different treatment applies to you.</p></div></section>
+</div>
+<div class="notes"><p>Read more: <a href="../articles/property-transfer-cost-punjab/">What it costs to transfer property in Punjab</a>. For a question about title or shares, see <a href="../property-inheritance/">property and inheritance</a>.</p></div>
+</div></div>
+<script type="application/json" id="calc-text">{"rs": "rupees", "enter": "Enter the value of the property to see the estimate.", "total": "Total", "stampDuty": "Stamp duty (1%)", "registration": "Registration fee", "mapPenalty": "Map penalty (2% of land share)", "tma": "TMA fee (1%)", "plra": "PLRA fee (0.1%, minimum 3,600)", "misc": "Miscellaneous charges", "k236": "Withholding tax, section 236K", "c236": "Withholding tax, section 236C", "exempt": "Exempt", "filer": "Filer", "nonfiler": "Non-filer", "parties": {"sale": ["Buyer pays", "Seller pays"], "gift_heir": ["Donee pays", "Donor pays"], "gift_nonheir": ["Donee pays", "Donor pays"], "inheritance": ["Legal heirs pay", ""]}}</script>
+</main>
+<footer><div class="wrap"><p>General information only. Advice depends on the facts and record of each matter.</p><nav aria-label="Footer" dir="ltr" lang="en"><a href="../">Home</a><a href="../ur/">اردو</a><a href="../overseas/">Overseas clients</a><a href="../contact/">Contact</a><a href="../privacy/">Privacy</a></nav><p dir="ltr" lang="en">© 2026 Rai Hassan Raza Sher</p></div></footer>
+<div class="bar"><a href="https://wa.me/923006886226?text=Assalamualaikum%2C%20I%20would%20like%20to%20request%20a%20legal%20consultation%20with%20Rai%20Hassan%20Raza%20Sher%2C%20Advocate%20High%20Court.">Chat on WhatsApp</a><a href="tel:+923006886226">Call</a></div>
+<script type="module" src="../assets/property-calculator.js"></script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+/* Only what the portal needs beyond app.css. */
+.portal{max-width:760px}
+.portal>section{margin-block-end:34px}
+.upload{display:grid;gap:8px;justify-items:start}
+.upload-status{margin:0;font-size:15px}
+.upload-status:empty{display:none}
+.upload .notice{margin:0;justify-self:stretch}
+.next{background:var(--sky)}
+.next .when{font-size:clamp(22px,5vw,30px);font-weight:700;line-height:var(--head-lh);margin-block-end:8px}
+.amount{font-size:24px;font-weight:700}
+.head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin-block-end:8px}
+.head>*{margin:0}
+.lines{white-space:pre-line;unicode-bidi:plaintext;text-align:start;overflow-wrap:anywhere}
+.name{overflow-wrap:anywhere;unicode-bidi:plaintext}
+.row .info{flex:1 1 200px}
+.row .info>*{display:block}
+details.case{margin-block-end:12px;border:1px solid var(--line);border-inline-start:6px solid var(--brick)}
+details.case>summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;min-height:56px;padding:12px 16px;cursor:pointer}
+details.case>summary b{flex:1 1 180px;unicode-bidi:plaintext}
+details.case>summary::before{content:"+";font-weight:700;font-size:22px}
+details.case[open]>summary::before{content:"−"}
+details.case>div{padding:0 16px 18px}
+details.case h3{margin-block-start:18px}
+.more{margin-block-start:8px}
+.more>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+.portal .empty{margin-block-end:12px}
