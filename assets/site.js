@@ -30,3 +30,9 @@
     tick(); setInterval(tick, 15000);
   }
 }
+
+// Question assistant. Make ASSISTANT empty to turn it off.
+{
+  const ASSISTANT = 'https://nimble-cajeta-229ba1.netlify.app/api/ask';
+  if (ASSISTANT) import(new URL('assistant.js', document.currentScript.src)).then(m => m.start(ASSISTANT));
+}
