@@ -210,3 +210,15 @@ html[lang=ur] .steps li::before{font-family:var(--latin)}
 @media(max-width:620px){.chat{margin:0;width:100vw;height:100dvh;border:0}}
 html[lang=ur] :is(.chat-open,.chat-close,.chat textarea){font-family:var(--urdu);line-height:2}
 html[lang=ur] .chat-note{font-size:14px;line-height:2}
+
+/* Dates, copy button, airport link */
+.field input[type=date],.field input[type=datetime-local]{-webkit-appearance:none;appearance:none;text-align:start}
+.two .field{align-content:end}
+form.card .copy{min-height:44px;border:0;background:none;color:#fff;font:600 17px/1.3 var(--latin);text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+form.card .copy:hover{text-decoration-thickness:2px}
+html[lang=ur] form.card .copy{font-family:var(--urdu);line-height:2}
+.air{margin-top:14px;font-weight:600}
+.air a{display:inline-flex;align-items:center;min-height:44px}
+
+/* Soft fade between pages */
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
