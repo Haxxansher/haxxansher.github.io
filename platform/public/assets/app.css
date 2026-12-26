@@ -139,3 +139,8 @@ dialog p{margin-block-end:18px;unicode-bidi:plaintext}
 .both>section+section{margin-block-start:28px;padding-block-start:24px;border-block-start:1px solid var(--line)}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Change password */
+details.panel>summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+details.panel[open]>summary{margin-bottom:12px}
+details.panel>.notice{margin-top:14px}

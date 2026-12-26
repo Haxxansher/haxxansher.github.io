@@ -156,10 +156,25 @@ test('fee 0 confirms at once; a client with a password gets no link; a disabled 
   assert.deepEqual([refused.status, refused.data.error], [409, 'client_disabled']);
   assert.equal((await env.db.query('SELECT status FROM bookings WHERE id = $1', [next.id])).rows[0].status, 'requested');
 });
-test('a match by email alone never gives a sign-in link to the booking number', async () => {
-  const made = await off('POST', '/api/office/clients', { name: 'Mail Person', phone: '03219999994', email: 'mail@example.com' });
-  const r = await accept((await booked({ email: 'mail@example.com' })).id);
-  assert.deepEqual([r.data.client.id, r.data.link], [made.data.client.id, null]);
+test('somebody else\'s email never joins their account: the office is told instead', async () => {
+  const made = await off('POST', '/api/office/clients', { name: 'Mail Person', email: 'mail@example.com' });
+  const b = await booked({ email: 'mail@example.com' });
+  const seen = (await off('GET', '/api/office/bookings')).data.bookings.find(x => x.id === b.id);
+  assert.deepEqual(seen.conflicts, [{ kind: 'email', name: 'Mail Person' }]);
+  const r = await accept(b.id);
+  assert.notEqual(r.data.client.id, made.data.client.id);
+  assert.equal(r.data.client.email, ''); // not saved: reminders would go to an unchecked address
+});
+test('one connection cannot fill the calendar, and waiting requests are capped', async () => {
+  const { network } = await import('../src/auth.mjs');
+  assert.equal(network('2001:db8:1:2:3:4:5:6'), network('2001:db8:1:2::9'));
+  assert.notEqual(network('2001:db8:1:2::1'), network('2001:db8:1:3::1'));
+  assert.equal(network('203.0.113.7'), '203.0.113.7');
+  await env.db.query(`INSERT INTO bookings (reference, starts_at, minutes, mode, name, phone, timezone, matter)
+    SELECT 'CAP' || n, now() + interval '300 days' + n * interval '1 hour', 30, 'online', 'Cap', '+923000000000', 'Asia/Karachi', 'other' FROM generate_series(1, 60) n`);
+  const r = await person(env.app, '2001:db8:9::1')('POST', '/api/bookings', await request());
+  assert.deepEqual([r.status, r.data.error], [429, 'too_many']);
+  await env.db.query(`DELETE FROM bookings WHERE name = 'Cap'`);
 });
 test('a client sees only their own bookings, never the office note', async () => {
   const a = await client(env.app, off, 'Client A', '03219999995'), b = await client(env.app, off, 'Client B', '03219999996');

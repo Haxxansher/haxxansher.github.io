@@ -23,6 +23,11 @@ const partLength = (d, n) => (n < d.parts - 1 ? PART_SIZE : d.size - PART_SIZE *
 // Drops control characters and the marks that can make a name read backwards. Urdu and its joiners stay.
 const cleanName = v => text(typeof v === 'string' ? v.toWellFormed().replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029\u202a-\u202e\u2066-\u2069]+/g, ' ') : v, 200, { required: true, code: 'invalid_name' });
 
+// The name always ends as its checked type does, so "order.pdf.exe" cannot reach a computer under that name.
+const ENDINGS = { 'application/pdf': /\.pdf$/i, 'image/jpeg': /\.jpe?g$/i, 'image/png': /\.png$/i };
+const ADD = { 'application/pdf': '.pdf', 'image/jpeg': '.jpg', 'image/png': '.png' };
+export const typedName = (name, type) => (ENDINGS[type].test(name) ? name : name + ADD[type]);
+
 // RFC 6266 and 5987: a plain ASCII stand-in, then the real name percent-encoded.
 export function disposition(name) {
   const safe = String(name).toWellFormed();
@@ -60,8 +65,8 @@ const shown = async (db, user, id) => (await db.query(`SELECT ${DOC_COLUMNS} FRO
 export default {
   'POST /api/documents': async ({ db, files, req, user }) => {
     const b = await body(req);
-    const name = cleanName(b.name);
     const type = oneOf(b.type, Object.keys(SIGNATURES), 'file_type');
+    const name = typedName(cleanName(b.name), type);
     const size = Number.isInteger(b.size) && b.size >= 1 && b.size <= MAX_SIZE ? b.size : fail(400, 'file_size');
     const kind = oneOf(b.kind ?? 'document', ['document', 'receipt']);
     const clientId = await clientFor(db, user, b.client_id);

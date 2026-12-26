@@ -1,5 +1,5 @@
 // Office hours, booking rules and how to pay.
-import { api, el, errorText, formatDate, t } from '/assets/app.js';
+import { api, el, errorText, formatDate, passwordPanel, t } from '/assets/app.js';
 import { button, heading, s } from './common.js';
 
 const w = t({
@@ -105,5 +105,6 @@ export default async function settings() {
       el('div', { class: 'field' }, el('label', { for: 'set-date', text: w('date') }), when), el('p', {}), button(w('add_date'), addDate)),
     el('section', {}, el('h2', { text: w('payment') }), el('div', { class: 'settings' }, payEn.node, payUr.node)),
     result, save),
+    passwordPanel(),
   ];
 }

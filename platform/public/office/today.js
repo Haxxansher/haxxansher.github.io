@@ -1,6 +1,6 @@
 // What needs doing now.
 import { api, el, formatDate, formatDateTime, t } from '/assets/app.js';
-import { app, dateFor, heading, lahoreDate, plain, s, showError, statusTag, tag, waLink, feeRow } from './common.js';
+import { app, dateFor, heading, inLanguage, lahoreDate, plain, s, showError, statusTag, tag, waLink, feeRow } from './common.js';
 
 const w = t({
   en: {
@@ -24,8 +24,8 @@ const w = t({
 });
 // The message a client receives: the date and where to look, nothing about the case.
 const message = {
-  en: (kind, date) => `Reminder from the office of Rai Hassan Raza Sher, Advocate: you have a ${kind === 'hearing' ? 'court hearing' : 'consultation'} on ${date}. Please sign in for details: ${location.origin}/sign-in/`,
-  ur: (kind, date) => `رائے حسن رضا شیر، ایڈووکیٹ کے دفتر سے یاد دہانی: آپ کی ${kind === 'hearing' ? 'عدالتی پیشی' : 'مشاورت'} ${date} کو ہے۔ تفصیل کے لیے سائن ان کریں: ${location.origin}/sign-in/`,
+  en: (kind, date) => `Reminder from the office of Rai Hassan Raza Sher, Advocate: you have a ${kind === 'hearing' ? 'court hearing' : 'consultation'} on ${date}. Please sign in for details: ${inLanguage('/sign-in/', 'en')}`,
+  ur: (kind, date) => `رائے حسن رضا شیر، ایڈووکیٹ کے دفتر سے یاد دہانی: آپ کی ${kind === 'hearing' ? 'عدالتی پیشی' : 'مشاورت'} ${date} کو ہے۔ تفصیل کے لیے سائن ان کریں: ${inLanguage('/sign-in/', 'ur')}`,
 };
 
 const list = (items, none) => (items.length ? el('ul', { class: 'list' }, items) : el('p', { class: 'muted', text: none }));
@@ -57,7 +57,7 @@ export default async function today() {
   return [
     heading(w('title')),
     el('p', { class: 'muted', text: dateFor(document.documentElement.lang, now) }),
-    !hours && el('div', { class: 'panel' }, el('h2', { text: w('start') }), el('ol', { class: 'check-list' },
+    !(hours && paying) && el('div', { class: 'panel' }, el('h2', { text: w('start') }), el('ol', { class: 'check-list' },
       step(false, w('step_hours'), '#settings'), step(paying, w('step_pay'), '#settings'), step(leads.leads.length > 0, w('step_leads'), '#leads'))),
     section(w('hearings'), list(hearings.map(c => el('li', { class: 'row' },
       el('a', { class: 'grow', href: `#cases/${c.id}` }, plain(c.title, 'strong'), plain([c.client_name, c.court, c.case_no].filter(Boolean).join(' · '), 'span', 'muted'),

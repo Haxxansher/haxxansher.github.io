@@ -1,6 +1,6 @@
 import { randomInt } from 'node:crypto';
 import { body, fail, json, oneOf, text, uuid } from '../http.mjs';
-import { limit, makeLink, normalPhone } from '../auth.mjs';
+import { limit, makeLink, network, normalPhone } from '../auth.mjs';
 import { log, tx } from '../access.mjs';
 import { isOpen, overlaps, slots } from '../slots.mjs';
 import { getSettings } from './settings.mjs';
@@ -37,6 +37,7 @@ export function sameName(a, b) {
 
 function conflictsFor(booking, clients, leads, bookings) {
   const found = new Map();
+  for (const c of clients) if (booking.email && c.email === booking.email && c.id !== booking.client_id) found.set(`email:${c.id}`, { kind: 'email', name: c.name });
   const add = (kind, name) => found.set(`${kind}:${words(name).join(' ')}`, { kind, name });
   for (const c of clients) if (sameName(c.name, booking.other_party)) add('client', c.name);
   for (const l of leads) if (sameName(l.name, booking.other_party)) add('lead', l.name);
@@ -50,14 +51,11 @@ const OFFICE_SELECT = `SELECT b.*, p.amount AS fee, p.id AS payment_id, p.status
   FROM bookings b LEFT JOIN payments p ON p.booking_id = b.id`;
 const officeBooking = async (db, id) => (await db.query(`${OFFICE_SELECT} WHERE b.id = $1`, [id])).rows[0];
 
-// The client who already has this phone number, or failing that this email address.
-async function findClient(c, { phone, email }) {
-  const look = async (column, value) => (await c.query(`SELECT id, name, login, phone, email, lang, disabled, password_hash IS NOT NULL AS active
-    FROM users WHERE role = 'client' AND (${column} = $1 OR login = $1) ORDER BY (login = $1) DESC, disabled, created_at LIMIT 1`, [value])).rows[0];
-  const byPhone = await look('phone', phone);
-  if (byPhone) return { found: byPhone, byPhone: true };
-  return { found: email ? await look('email', email) : undefined, byPhone: false };
-}
+// The client who has this phone number. Never by email: whoever books can type anybody's address,
+// and joining on it would hand one person's account to another. The office sees an email match as a hint.
+const findClient = async (c, phone) => (await c.query(`SELECT id, name, login, phone, email, lang, disabled FROM users
+  WHERE role = 'client' AND (phone = $1 OR login = $1) ORDER BY (login = $1) DESC, disabled, created_at LIMIT 1`, [phone])).rows[0];
+const MAX_WAITING = 60; // requests the office has not answered yet, so that nobody can fill the calendar
 
 export default {
   'GET /api/slots': async ({ db }) => {
@@ -81,12 +79,14 @@ export default {
       summary: text(b.summary, 2000),
     };
     const wanted = instant(b.starts_at);
-    await limit(db, `book-ip:${ip}`, 5, 60);
+    await limit(db, `book-ip:${network(ip)}`, 5, 60);
     const ref = await tx(db, async c => {
       // One at a time for each phone, so parallel requests cannot pass the limit together.
       await c.query('SELECT pg_advisory_xact_lock(hashtext($1))', [`book:${phone}`]);
       const { rows: [{ n }] } = await c.query(`SELECT count(*)::int AS n FROM bookings WHERE phone = $1 AND status = 'requested' AND starts_at > now()`, [phone]);
       if (n >= 3) fail(429, 'too_many');
+      const { rows: [{ waiting }] } = await c.query(`SELECT count(*)::int AS waiting FROM bookings WHERE status = 'requested' AND starts_at > now()`);
+      if (waiting >= MAX_WAITING) fail(429, 'too_many');
       const settings = await getSettings(c);
       const offered = isOpen(settings) ? slots(settings, await taken(c), Date.now()) : [];
       if (!offered.some(t => Date.parse(t) === wanted)) fail(409, 'slot_taken');
@@ -105,7 +105,7 @@ export default {
   'GET /api/office/bookings': async ({ db }) => {
     const [all, clients, leads] = await Promise.all([
       db.query(`${OFFICE_SELECT} ORDER BY b.starts_at DESC`),
-      db.query(`SELECT name FROM users WHERE role = 'client'`),
+      db.query(`SELECT id, name, email FROM users WHERE role = 'client'`),
       db.query('SELECT name FROM leads'),
     ]);
     return { bookings: all.rows.map(b => ({ ...b, conflicts: conflictsFor(b, clients.rows, leads.rows, all.rows) })) };
@@ -119,14 +119,13 @@ export default {
     return tx(db, async c => {
       const { rows: [booking] } = await c.query('SELECT * FROM bookings WHERE id = $1 FOR UPDATE', [id]);
       if (!booking) fail(404, 'not_found');
-      let client, mayLink = true;
+      let client;
       if (booking.status === 'requested') {
         await c.query('SELECT pg_advisory_xact_lock(hashtext($1))', [`client:${booking.phone}`]);
-        const { found, byPhone } = await findClient(c, booking);
+        const found = await findClient(c, booking.phone);
         if (found?.disabled) fail(409, 'client_disabled');
-        client = found || await addClient(c, { name: booking.name, phone: booking.phone, email: booking.email, lang: booking.lang });
-        // A match by email alone, with another number on file, must not hand this person's sign-in link to the number that booked.
-        mayLink = !found || byPhone || !found.phone;
+        // The email they typed is not saved to the account: reminders go there, and nobody has checked it. The office can add it.
+        client = found || await addClient(c, { name: booking.name, phone: booking.phone, lang: booking.lang });
         await c.query('UPDATE bookings SET client_id = $2, status = $3, office_note = $4 WHERE id = $1', [id, client.id, fee ? 'accepted' : 'confirmed', note]);
         if (fee) {
           const description = client.lang === 'ur' ? `مشاورت کی فیس (${booking.reference})` : `Consultation fee (${booking.reference})`;
@@ -138,8 +137,8 @@ export default {
       }
       const { rows: [u] } = await c.query(`SELECT id, name, login, phone, email, lang, disabled, password_hash IS NOT NULL AS active FROM users WHERE id = $1`, [client?.id ?? booking.client_id]);
       if (u.disabled) fail(409, 'client_disabled');
-      if (booking.status !== 'requested') mayLink = !u.phone || u.phone === booking.phone;
-      const link = !u.active && mayLink ? await makeLink(c, u.id, url.origin) : null;
+      // Only for the number that booked. If the office has since corrected the number, a link comes from the client's page.
+      const link = !u.active && [u.phone, u.login].includes(booking.phone) ? await makeLink(c, u.id, url.origin) : null;
       const { disabled, active, ...shown } = u;
       return { booking: await officeBooking(c, id), client: shown, link };
     });

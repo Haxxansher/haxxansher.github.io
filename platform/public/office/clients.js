@@ -1,6 +1,6 @@
 // Clients: add, change, disable, send a sign-in link, and see everything of theirs.
 import { api, confirmBox, el, t } from '/assets/app.js';
-import { act, addFee, app, button, contact, documentSection, empty, facts, feeRow, formModal, heading, linkBox, ltr, plain, s, tag } from './common.js';
+import { act, addFee, app, button, contact, documentSection, empty, facts, feeRow, formModal, heading, inLanguage, linkBox, ltr, plain, s, tag } from './common.js';
 import { caseForm, caseRow } from './cases.js';
 
 const w = t({
@@ -11,7 +11,7 @@ const w = t({
     disable: 'Disable', enable: 'Enable', ask_disable: 'Disable {name}? They will be signed out at once and cannot sign in.',
     cases: 'Cases', add_case: 'Add case', fees: 'Fees', no_cases: 'No cases.', no_fees: 'No fees.',
     in_use: 'A client with this number or email already exists.', need: 'Enter a mobile number or an email address. A local 03xx number is fine.',
-    login_note: 'Changing the number or email here does not change what they sign in with.',
+    login_note: 'If you change the number or email they sign in with, they use the new one from then on.',
   },
   ur: {
     title: 'مؤکل', add: 'مؤکل شامل کریں', edit: 'مؤکل کی ترمیم', back: 'تمام مؤکل', find: 'نام، فون یا ای میل سے تلاش',
@@ -20,14 +20,17 @@ const w = t({
     disable: 'اکاؤنٹ بند کریں', enable: 'اکاؤنٹ فعال کریں', ask_disable: '{name} کا اکاؤنٹ بند کریں؟ وہ فوراً سائن آؤٹ ہو جائیں گے اور سائن ان نہیں کر سکیں گے۔',
     cases: 'مقدمات', add_case: 'مقدمہ شامل کریں', fees: 'فیس', no_cases: 'کوئی مقدمہ نہیں۔', no_fees: 'کوئی فیس نہیں۔',
     in_use: 'اس نمبر یا ای میل کا مؤکل پہلے سے موجود ہے۔', need: 'موبائل نمبر یا ای میل لکھیں۔ 03 سے شروع ہونے والا مقامی نمبر بھی درست ہے۔',
-    login_note: 'یہاں نمبر یا ای میل بدلنے سے سائن ان کا نمبر یا ای میل نہیں بدلتا۔',
+    login_note: 'جس نمبر یا ای میل سے یہ سائن ان کرتے ہیں، اسے بدلنے کے بعد نیا ہی استعمال ہو گا۔',
   },
 });
 const welcome = {
   en: link => `Your account with the office of Rai Hassan Raza Sher, Advocate, is ready. Open this link to choose a password. It works for 72 hours: ${link}`,
   ur: link => `رائے حسن رضا شیر، ایڈووکیٹ کے دفتر میں آپ کا اکاؤنٹ تیار ہے۔ پاس ورڈ بنانے کے لیے یہ لنک کھولیں۔ لنک 72 گھنٹے تک کام کرے گا: ${link}`,
 };
-const showLink = (client, link) => linkBox(link, client.phone, welcome[client.lang === 'ur' ? 'ur' : 'en'](link));
+const showLink = (client, link) => {
+  const url = inLanguage(link, client.lang);
+  linkBox(url, client.phone, welcome[client.lang === 'ur' ? 'ur' : 'en'](url));
+};
 const fields = () => [
   { name: 'name', label: s('name'), required: true, maxlength: 120 },
   { name: 'phone', label: s('phone'), type: 'tel', maxlength: 30 },

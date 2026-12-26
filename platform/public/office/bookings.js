@@ -1,12 +1,12 @@
 // Booking requests and consultations. A name match is shown as something to check, never as a decision.
 import { api, confirmBox, el, formatDateTime, money, t } from '/assets/app.js';
-import { act, app, button, contact, empty, facts, formModal, heading, lahoreInput, linkBox, ltr, modal, plain, s, statusTag, tag, waLink } from './common.js';
+import { act, app, button, contact, empty, facts, formModal, heading, inLanguage, lahoreInput, linkBox, ltr, modal, plain, s, statusTag, tag, waLink } from './common.js';
 
 const w = t({
   en: {
     title: 'Bookings', new: 'Requests', upcoming: 'Upcoming', past: 'Past and cancelled',
     check: 'Check for a conflict of interest', check_note: 'This is only a name match. It is not a decision. Please check before you accept.',
-    c_client: 'Client', c_lead: 'Lead', c_booking: 'Booking', no_match: 'No name match found. This is not a full conflict check.',
+    c_email: 'Same email address as an existing client. Check who is really asking', c_client: 'Client', c_lead: 'Lead', c_booking: 'Booking', no_match: 'No name match found. This is not a full conflict check.',
     time: 'Time (Lahore)', their_time: 'Time for them', reference: 'Reference', how: 'How', matter: 'Matter', place: 'Place',
     other_party: 'Other side', summary: 'Summary', fee: 'Fee', office_note: 'Office note (only the office sees this)',
     accept: 'Accept', decline: 'Decline', move: 'Move', finish: 'Done', cancel: 'Cancel booking',
@@ -20,7 +20,7 @@ const w = t({
   ur: {
     title: 'بکنگ', new: 'درخواستیں', upcoming: 'آنے والی', past: 'گزشتہ اور منسوخ',
     check: 'مفادات کے تصادم کی جانچ کریں', check_note: 'یہ صرف نام کی مماثلت ہے، کوئی فیصلہ نہیں۔ منظوری سے پہلے خود جانچ لیں۔',
-    c_client: 'مؤکل', c_lead: 'لیڈ', c_booking: 'بکنگ', no_match: 'کوئی ملتا جلتا نام نہیں ملا۔ یہ مکمل جانچ نہیں ہے۔',
+    c_email: 'یہی ای میل ایک موجودہ مؤکل کی ہے۔ تسلی کر لیں کہ درخواست کس کی ہے', c_client: 'مؤکل', c_lead: 'لیڈ', c_booking: 'بکنگ', no_match: 'کوئی ملتا جلتا نام نہیں ملا۔ یہ مکمل جانچ نہیں ہے۔',
     time: 'وقت (لاہور)', their_time: 'ان کے ہاں وقت', reference: 'حوالہ نمبر', how: 'طریقہ', matter: 'معاملہ', place: 'مقام',
     other_party: 'فریقِ مخالف', summary: 'خلاصہ', fee: 'فیس', office_note: 'دفتر کا نوٹ (صرف دفتر دیکھتا ہے)',
     accept: 'منظور کریں', decline: 'معذرت کریں', move: 'وقت بدلیں', finish: 'مکمل', cancel: 'بکنگ منسوخ کریں',
@@ -36,13 +36,13 @@ const w = t({
 const say = {
   en: {
     link: (link, paid) => `Your consultation request is accepted. Open this link to choose a password and see the details${paid ? ' and the fee' : ''}. It works for 72 hours: ${link}`,
-    plain: () => `Your consultation request is accepted. Please sign in for details: ${location.origin}/sign-in/`,
-    moved: () => `The time of your consultation has changed. Please sign in for details: ${location.origin}/sign-in/`,
+    plain: () => `Your consultation request is accepted. Please sign in for details: ${inLanguage('/sign-in/', 'en')}`,
+    moved: () => `The time of your consultation has changed. Please sign in for details: ${inLanguage('/sign-in/', 'en')}`,
   },
   ur: {
     link: (link, paid) => `آپ کی مشاورت کی درخواست منظور ہو گئی ہے۔ پاس ورڈ بنانے اور تفصیل${paid ? ' اور فیس' : ''} دیکھنے کے لیے یہ لنک کھولیں۔ لنک 72 گھنٹے تک کام کرے گا: ${link}`,
-    plain: () => `آپ کی مشاورت کی درخواست منظور ہو گئی ہے۔ تفصیل کے لیے سائن ان کریں: ${location.origin}/sign-in/`,
-    moved: () => `آپ کی مشاورت کا وقت تبدیل ہو گیا ہے۔ تفصیل کے لیے سائن ان کریں: ${location.origin}/sign-in/`,
+    plain: () => `آپ کی مشاورت کی درخواست منظور ہو گئی ہے۔ تفصیل کے لیے سائن ان کریں: ${inLanguage('/sign-in/', 'ur')}`,
+    moved: () => `آپ کی مشاورت کا وقت تبدیل ہو گیا ہے۔ تفصیل کے لیے سائن ان کریں: ${inLanguage('/sign-in/', 'ur')}`,
   },
 };
 const words = b => say[b.lang === 'ur' ? 'ur' : 'en'];
@@ -65,7 +65,8 @@ function accept(b) {
     if (!Number.isInteger(fee) || fee < 0) throw Object.assign(new Error('invalid'), { code: 'invalid' });
     const out = await api('POST', `/office/bookings/${b.id}/accept`, { fee, office_note: v.office_note });
     await app.refresh();
-    if (out.link) linkBox(out.link, b.phone, words(b).link(out.link, fee > 0));
+    const url = out.link && inLanguage(out.link, b.lang);
+    if (url) linkBox(url, b.phone, words(b).link(url, fee > 0));
     else modal(w('accepted'), el('p', { text: w('no_link', { name: out.client.name }) }),
       el('div', { class: 'btns' }, waLink(b.phone, words(b).plain(), w('tell'), 'small'),
         el('a', { class: 'btn line small', href: `#clients/${out.client.id}`, text: w('open_client') })));

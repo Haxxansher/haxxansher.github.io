@@ -35,6 +35,8 @@ export default {
   },
   'PUT /api/office/clients/:id': async ({ db, req, user, params }) => {
     const b = await body(req), id = uuid(params.id), { phone, email } = contact(b), disabled = b.disabled === true;
+    const { rows: [before] } = await db.query(`SELECT login, phone, email FROM users WHERE id = $1 AND role = 'client'`, [id]);
+    if (!before) fail(404, 'not_found');
     // Whoever signs in with their number or email signs in with the new one after a change.
     const { rows: [client] } = await db.query(`UPDATE users SET name = $2, phone = $3, email = $4, lang = $5, disabled = $6,
         login = CASE WHEN login = phone AND $3 <> '' THEN $3 WHEN login = email AND $4 <> '' THEN $4 ELSE login END
@@ -42,6 +44,8 @@ export default {
     [id, text(b.name, 120, { required: true }), phone, email, oneOf(b.lang ?? 'en', LANGS), disabled])
       .catch(e => (e.code === '23505' ? fail(409, 'in_use') : Promise.reject(e)));
     if (!client) fail(404, 'not_found');
+    // A link already sent may have gone to the old number, so a change of number or email ends it.
+    if (client.login !== before.login || phone !== before.phone || email !== before.email) await db.query('DELETE FROM links WHERE user_id = $1', [id]);
     if (disabled) for (const t of ['sessions', 'links']) await db.query(`DELETE FROM ${t} WHERE user_id = $1`, [id]);
     await log(db, user, disabled ? 'client_disabled' : 'client_changed', id);
     return { client };

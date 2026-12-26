@@ -52,3 +52,8 @@ test('a new number becomes the sign-in, unless somebody else has it', async () =
   assert.equal((await p('POST', '/api/sign-in', { login: '03331110001', password: PASSWORD })).status, 401);
   assert.ok(b.id);
 });
+test('a link sent to a wrong number ends when the number is corrected', async () => {
+  const { data } = await off('POST', '/api/office/clients', { name: 'Wrong Number', phone: '+923331110010' });
+  await off('PUT', `/api/office/clients/${data.client.id}`, { name: 'Wrong Number', phone: '+923331110011', email: '', lang: 'en', disabled: false });
+  assert.equal((await use(data.link, '10.7.0.2')).data.error, 'link_expired');
+});

@@ -113,6 +113,13 @@ export function formModal(title, spec, save, messages = {}) {
   return f;
 }
 
+// The address a client is sent, so that the page opens in their language.
+export function inLanguage(address, l) {
+  const url = new URL(address, location.origin);
+  url.searchParams.set('lang', l === 'ur' ? 'ur' : 'en');
+  return url.href;
+}
+
 export function linkBox(link, phone, message) {
   const status = el('p', { role: 'status' });
   const copy = button(s('copy'), async () => {

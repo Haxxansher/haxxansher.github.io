@@ -1,5 +1,5 @@
 // The client's own page. Every list comes from a route that returns only their records.
-import { api, el, errorText, formatDate, formatDateTime, lang, money, page, requireUser, t, whatsapp } from '/assets/app.js';
+import { api, el, errorText, formatDate, formatDateTime, lang, money, page, passwordPanel, requireUser, t, whatsapp } from '/assets/app.js';
 import { filePicker } from '/assets/upload.js';
 
 const OFFICE = '+923006886226';
@@ -11,7 +11,7 @@ const s = t({
     fees: 'Fees', noFees: 'There is nothing to pay at the moment.', due: 'Due', submitted: 'Receipt sent, being checked', paid: 'Paid',
     howTo: 'How to pay', noHow: 'Please message the office on WhatsApp for payment details.', note: 'Note from the office',
     receipt: 'Upload receipt', receiptAgain: 'Send a different receipt', seeReceipt: 'Download the receipt you sent', paidList: 'Paid fees', paidOn: 'Paid on {date}',
-    cases: 'Your cases', noCases: 'No case has been added to your account yet.', open: 'Open', closed: 'Closed',
+    cases: 'Your cases', caseName: 'Case', noCases: 'No case has been added to your account yet.', open: 'Open', closed: 'Closed',
     stage: 'Stage', court: 'Court', caseNo: 'Case number', hearingDate: 'Next hearing', hearingNote: 'Hearing note', notSet: 'Not set yet',
     updates: 'Updates', noUpdates: 'No updates yet.', caseDocs: 'Documents in this case', addToCase: 'Upload a document for this case',
     docs: 'Your documents', noDocs: 'No documents yet. You can send PDF files or clear photos of papers.', addDoc: 'Upload a document',
@@ -30,7 +30,7 @@ const s = t({
     fees: 'فیس', noFees: 'فی الحال کوئی ادائیگی باقی نہیں۔', due: 'واجب الادا', submitted: 'رسید موصول، جانچ جاری ہے', paid: 'ادا شدہ',
     howTo: 'ادائیگی کا طریقہ', noHow: 'ادائیگی کی تفصیل کے لیے دفتر کو واٹس ایپ پر پیغام بھیجیں۔', note: 'دفتر کا نوٹ',
     receipt: 'رسید اپ لوڈ کریں', receiptAgain: 'دوسری رسید بھیجیں', seeReceipt: 'بھیجی ہوئی رسید ڈاؤن لوڈ کریں', paidList: 'ادا شدہ فیس', paidOn: 'ادائیگی کی تاریخ: {date}',
-    cases: 'آپ کے مقدمات', noCases: 'ابھی آپ کے اکاؤنٹ میں کوئی مقدمہ درج نہیں ہوا۔', open: 'زیر کارروائی', closed: 'بند',
+    cases: 'آپ کے مقدمات', caseName: 'مقدمہ', noCases: 'ابھی آپ کے اکاؤنٹ میں کوئی مقدمہ درج نہیں ہوا۔', open: 'زیر کارروائی', closed: 'بند',
     stage: 'مرحلہ', court: 'عدالت', caseNo: 'مقدمہ نمبر', hearingDate: 'اگلی پیشی', hearingNote: 'پیشی سے متعلق ہدایت', notSet: 'ابھی طے نہیں',
     updates: 'تازہ صورتحال', noUpdates: 'ابھی کوئی نئی اطلاع نہیں۔', caseDocs: 'اس مقدمے کی دستاویزات', addToCase: 'اس مقدمے کی دستاویز اپ لوڈ کریں',
     docs: 'آپ کی دستاویزات', noDocs: 'ابھی کوئی دستاویز موجود نہیں۔ آپ پی ڈی ایف فائل یا کاغذات کی صاف تصویر بھیج سکتے ہیں۔', addDoc: 'دستاویز اپ لوڈ کریں',
@@ -90,6 +90,12 @@ const documentList = list => el('ul', { class: 'list' }, list.map(documentRow));
 async function start() {
   const user = await requireUser('client');
   const main = page({ title: s('title'), user });
+  // If the office has ended this session, the very next tap (a download link too) leads to sign-in.
+  main.addEventListener('click', async e => {
+    if (!e.target.closest('a, button, summary')) return;
+    const answer = await api('GET', '/me').catch(() => null);
+    if (answer && !answer.user) location.replace('/sign-in/?next=%2Fportal%2F');
+  }, true);
 
   // Shared between the sections, so each list is asked for once per refresh.
   const cache = {};
@@ -112,7 +118,7 @@ async function start() {
       el('div', { class: 'head' }, el('b', { text: s(h ? 'hearing' : 'consultation') }), soon && el('span', { class: 'tag warn', text: soon })),
       h ? [
         el('p', { class: 'when', text: formatDate(h.next_hearing) }),
-        facts([[s('cases'), typed('span', h.title)], [s('court'), h.court && typed('span', h.court)], [s('caseNo'), h.case_no && el('span', { class: 'ltr', text: h.case_no })], [s('hearingNote'), h.hearing_note && typed('span', h.hearing_note)]]),
+        facts([[s('caseName'), typed('span', h.title)], [s('court'), h.court && typed('span', h.court)], [s('caseNo'), h.case_no && el('span', { class: 'ltr', text: h.case_no })], [s('hearingNote'), h.hearing_note && typed('span', h.hearing_note)]]),
       ] : [
         el('p', { class: 'when', text: formatDateTime(b.starts_at, zone) }),
         facts([...times(b.starts_at), [s('consultation'), `${s(b.mode)} · ${s(b.matter)}`]]),
@@ -236,7 +242,8 @@ async function start() {
   main.append(el('div', { class: 'wrap portal' },
     el('h1', { text: s('hello', { name: user.name }) }),
     all.map(x => x.node),
-    el('a', { class: 'btn', href: whatsapp(OFFICE, s('waText', { name: user.name })), target: '_blank', rel: 'noopener', text: s('wa') })));
+    el('a', { class: 'btn', href: whatsapp(OFFICE, s('waText', { name: user.name })), target: '_blank', rel: 'noopener', text: s('wa') }),
+    passwordPanel()));
   await Promise.all(all.map(x => x.load()));
 }
 

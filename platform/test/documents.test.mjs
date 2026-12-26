@@ -193,3 +193,9 @@ test('a signed-out visitor gets nothing', async () => {
   const doc = await upload(a.call, pdf());
   assert.equal((await person(env.app, '10.3.0.1')('GET', `/api/documents/${doc.id}/file`)).status, 401);
 });
+test('a file name always ends as its checked type', async () => {
+  const { typedName } = await import('../src/routes/documents.mjs');
+  assert.equal(typedName('court order.pdf.hta', 'application/pdf'), 'court order.pdf.hta.pdf');
+  assert.equal(typedName('حکم.PDF', 'application/pdf'), 'حکم.PDF');
+  assert.equal(typedName('photo.jpeg', 'image/jpeg'), 'photo.jpeg');
+});

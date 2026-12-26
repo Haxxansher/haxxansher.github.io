@@ -52,3 +52,26 @@ test('every route outside the open list needs a signed-in user', async () => {
     assert.equal((await p(r.method, path, r.method === 'GET' ? undefined : {})).status, 401, `${r.method} ${r.path}`);
   }
 });
+test('a stranger guessing cannot lock the owner out', async () => {
+  const bad = person(env.app, '10.3.0.1');
+  for (let i = 0; i < 12; i++) await bad('POST', '/api/sign-in', { login: 'office@example.com', password: 'wrong guess' });
+  assert.equal((await person(env.app, '10.3.0.2')('POST', '/api/sign-in', { login: 'office@example.com', password: PASSWORD })).status, 200);
+});
+test('changing the password needs the old one and ends other sessions', async () => {
+  const a = person(env.app, '10.3.0.3'), b = person(env.app, '10.3.0.4'), next = 'another long password';
+  for (const p of [a, b]) await p('POST', '/api/sign-in', { login: 'office@example.com', password: PASSWORD });
+  assert.equal((await a('POST', '/api/password', { current: 'no', password: next })).data.error, 'wrong_password');
+  assert.equal((await a('POST', '/api/password', { current: PASSWORD, password: next })).status, 200);
+  assert.equal((await a('GET', '/api/me')).data.user.role, 'office');
+  assert.equal((await b('GET', '/api/me')).data.user, null);
+});
+test('a locked-out office gets back in with a reset code, one time for each code', async () => {
+  const p = person(env.app, '10.3.0.5'), ask = { name: 'X', login: 'office@example.com', password: PASSWORD, code: 'reset-code-number-1' };
+  assert.equal((await p('POST', '/api/setup', ask)).status, 403);
+  env.vars.OFFICE_RESET_CODE = 'reset-code-number-1';
+  assert.equal((await p('POST', '/api/setup', { ...ask, login: 'other@example.com' })).status, 403);
+  assert.equal((await p('POST', '/api/setup', ask)).data.user.name, 'Test Office');
+  assert.equal((await person(env.app, '10.3.0.6')('POST', '/api/setup', ask)).status, 403);
+  delete env.vars.OFFICE_RESET_CODE;
+  assert.equal((await env.db.query(`SELECT count(*)::int AS n FROM users WHERE role = 'office'`)).rows[0].n, 1);
+});

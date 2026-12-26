@@ -69,6 +69,7 @@ const ERRORS = t({
     too_many: 'Too many tries. Please wait a while and try again.',
     sign_in: 'Please sign in to continue.',
     office_only: 'Only the office can do this.',
+    wrong_password: 'The current password is not correct.',
     password_short: 'Use a password of at least 12 characters.',
     link_expired: 'This link has expired or has already been used. Message the office for a new one.',
     invalid_login: 'Enter a valid mobile number or email address.',
@@ -89,6 +90,7 @@ const ERRORS = t({
     too_many: 'بہت زیادہ کوششیں ہو چکی ہیں۔ کچھ دیر بعد دوبارہ کوشش کریں۔',
     sign_in: 'آگے بڑھنے کے لیے سائن ان کریں۔',
     office_only: 'یہ کام صرف دفتر کر سکتا ہے۔',
+    wrong_password: 'موجودہ پاس ورڈ درست نہیں۔',
     password_short: 'پاس ورڈ کم از کم 12 حروف کا رکھیں۔',
     link_expired: 'اس لنک کی مدت ختم ہو چکی ہے یا یہ استعمال ہو چکا ہے۔ نئے لنک کے لیے دفتر کو پیغام بھیجیں۔',
     invalid_login: 'درست موبائل نمبر یا ای میل ایڈریس لکھیں۔',
@@ -157,6 +159,8 @@ export function page({ title, nav, user } = {}) {
         el('a', { href: '/terms/', text: UI('terms') }),
         el('a', { href: 'tel:+923006886226', class: 'ltr', text: '+92 300 688 6226' })))),
   );
+  // The back button can bring a signed-in page back from memory after sign-out: drop it and ask the server again.
+  if (user) addEventListener('pageshow', e => { if (e.persisted) { document.body.replaceChildren(); location.reload(); } });
   return main;
 }
 
@@ -256,6 +260,31 @@ export function form({ fields, submit, onsubmit, values = {} }) {
       }
     },
   }, parts.map(p => p.node), alert, button);
+}
+
+const PW = t({
+  en: { title: 'Change password', now: 'Current password', next: 'New password (12 characters or more)', again: 'New password again', save: 'Change password', done: 'Password changed. Other devices have been signed out.', differ: 'The two new passwords do not match.' },
+  ur: { title: 'پاس ورڈ تبدیل کریں', now: 'موجودہ پاس ورڈ', next: 'نیا پاس ورڈ (کم از کم 12 حروف)', again: 'نیا پاس ورڈ دوبارہ', save: 'پاس ورڈ تبدیل کریں', done: 'پاس ورڈ تبدیل ہو گیا۔ باقی آلات سے سائن آؤٹ کر دیا گیا ہے۔', differ: 'دونوں نئے پاس ورڈ ایک جیسے نہیں۔' },
+});
+// A closed section with the change-password form, for the portal and the office settings.
+export function passwordPanel() {
+  const note = el('p', { role: 'status', hidden: true });
+  const say = (text, tone) => { note.textContent = text; note.className = `notice ${tone}`; note.hidden = false; };
+  const box = el('details', { class: 'panel' }, el('summary', { text: PW('title') }));
+  const field = (name, label, autocomplete) => ({ name, label, type: 'password', required: true, autocomplete, maxlength: 200 });
+  const f = form({
+    fields: [field('current', PW('now'), 'current-password'), field('password', PW('next'), 'new-password'), field('again', PW('again'), 'new-password')],
+    submit: PW('save'),
+    onsubmit: async v => {
+      note.hidden = true;
+      if (v.password !== v.again) return say(PW('differ'), 'error');
+      await api('POST', '/password', { current: v.current, password: v.password });
+      f.reset();
+      say(PW('done'), 'success');
+    },
+  });
+  box.append(f, note);
+  return box;
 }
 
 export function confirmBox(message, yesLabel) {

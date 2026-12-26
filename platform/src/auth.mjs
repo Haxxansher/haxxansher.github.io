@@ -69,6 +69,15 @@ export async function makeLink(db, userId, origin) {
   return `${origin}/set-password/#${token}`; // after "#" the token never reaches server logs
 }
 
+// One home or office connection: the address itself, or the first half of an IPv6 address, which one person holds whole.
+export function network(ip) {
+  ip = String(ip ?? '');
+  if (!ip.includes(':') || /^::ffff:\d+\./i.test(ip)) return ip;
+  const [head, tail] = ip.split('::'), a = head ? head.split(':') : [], b = tail ? tail.split(':') : [];
+  const all = ip.includes('::') ? [...a, ...Array(Math.max(0, 8 - a.length - b.length)).fill('0'), ...b] : a;
+  return all.slice(0, 4).map(x => parseInt(x, 16).toString(16)).join(':') + '::/64';
+}
+
 // Counts a try and refuses when there have been more than `max` in `minutes`.
 export async function limit(db, key, max, minutes) {
   const { rows } = await db.query(`INSERT INTO rate_limits AS r (key, count, resets_at) VALUES ($1, 1, now() + $2 * interval '1 minute')

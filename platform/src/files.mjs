@@ -1,8 +1,8 @@
-// Where file parts are kept. Previews get their own store, so a test never touches real files.
+// Where file parts are kept.
 import { getStore } from '@netlify/blobs';
 
-export function blobFiles(context) {
-  const store = getStore({ name: context === 'production' ? 'client-files' : 'client-files-preview', consistency: 'strong' });
+export function blobFiles() {
+  const store = getStore({ name: 'client-files', consistency: 'strong' });
   return {
     put: (key, bytes) => store.set(key, bytes),
     get: async key => { const b = await store.get(key, { type: 'arrayBuffer' }); return b && new Uint8Array(b); },

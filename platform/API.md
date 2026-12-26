@@ -8,6 +8,8 @@ Client routes return only the signed-in person's records and never `office_note`
 - POST /api/office/clients {name,phone,email,lang} → {client,link} · 409 in_use · PUT /api/office/clients/:id {name,phone,email,lang,disabled} → {client}
 - POST /api/office/clients/:id/link → {link} · GET /api/office/activity → {activity:[{id,name,action,item,at}]}
 
+- POST /api/password {current,password} (signed in; 400 wrong_password)
+
 ## Settings (settings.mjs)
 - GET /api/office/settings → {settings} · PUT /api/office/settings {settings} → {settings}, validated
   settings = {weekly:{"1":[["16:00","19:00"]],...} (ISO weekday 1=Monday..7=Sunday, Lahore time, no overlaps), slot_minutes 15..120, notice_hours 0..168, days_ahead 1..90, closed_dates:[date], payment_en, payment_ur (text shown to clients on how to pay, up to 1000)}
@@ -18,8 +20,8 @@ Client routes return only the signed-in person's records and never `office_note`
 - GET /api/slots → {open, minutes, times:[time]} open=false when no weekly hours are set. Leaves out taken, closed and too-soon times.
 - POST /api/bookings {starts_at,mode:"online"|"chambers",name,phone,email,place,timezone,lang,matter,other_party,summary} → 201 {reference}. The time must be one GET /api/slots offers now, else 409 slot_taken; a race is caught by the unique index and gives the same. Limits: 5 an hour for each address, 3 open requests for each phone. `timezone` must be a real IANA zone. `matter` is one of: travel, passport, criminal, property, family, highcourt, other.
 - GET /api/bookings → {bookings:[{id,reference,starts_at,minutes,status,mode,matter,payment_status}]} own
-- GET /api/office/bookings → {bookings:[all columns, plus fee, payment_id, payment_status, conflicts:[{kind:"client"|"lead"|"booking",name}]]]} conflicts: people whose name matches `other_party`, or whose recorded other_party matches this person's name (case and spacing ignored, whole-name or all words of a name of two words or more). A hint, never a decision.
-- POST /api/office/bookings/:id/accept {fee (whole rupees, 0 = free), office_note} → {booking, client, link|null}. In one transaction: finds the client by phone (or email) or adds them, joins the booking to them, status "accepted" with a due payment, or "confirmed" when the fee is 0. link only if that client has no password yet. A disabled client gives 409 client_disabled.
+- GET /api/office/bookings → {bookings:[all columns, plus fee, payment_id, payment_status, conflicts:[{kind:"client"|"lead"|"booking"|"email",name}]]]} conflicts: people whose name matches `other_party`, or whose recorded other_party matches this person's name (case and spacing ignored, whole-name or all words of a name of two words or more). A hint, never a decision.
+- POST /api/office/bookings/:id/accept {fee (whole rupees, 0 = free), office_note} → {booking, client, link|null}. In one transaction: finds the client by phone, never by email, or adds them without the unchecked email, joins the booking to them, status "accepted" with a due payment, or "confirmed" when the fee is 0. link only if that client has no password yet. A disabled client gives 409 client_disabled.
 - PUT /api/office/bookings/:id {status:"cancelled"|"done", office_note, starts_at} → {booking}. Cancelling cancels an unpaid payment. starts_at moves the booking (any future time that is free).
 
 ## Fees (payments.mjs)
