@@ -10,7 +10,9 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 SITE = "https://haxxansher.github.io/"
 PAGES = ["", "overseas", "contact", "high-court", "criminal-bail", "property-inheritance",
          "family-guardianship", "fia-offloading", "passport-visa", "interpol",
-         "silver-notice", "service-consumer", "privacy", "ur"]
+         "silver-notice", "service-consumer", "privacy", "ur",
+         "property-calculator", "articles/offloaded-at-airport",
+         "articles/pre-arrest-and-post-arrest-bail", "articles/property-transfer-cost-punjab"]
 
 def page_text(slug):
     soup = BeautifulSoup((ROOT / slug / "index.html").read_text("utf-8"), "html.parser")

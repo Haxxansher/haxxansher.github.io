@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=5c2f52db-7f5a-4fbe-8363-bfe3c9f9e61d
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, viewport-fit=cover">
+<title>Register — Client & Lead Tracker</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1B2A38">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Register">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root{
+    --ink: #1B2A38;
+    --ink-soft: #3C4E5E;
+    --paper: #FAF6ED;
+    --paper-line: #E4DCC8;
+    --brass: #A9762F;
+    --brass-deep: #7E5A24;
+    --green: #4A6653;
+    --green-bg: #E7EEE6;
+    --red: #A23B3B;
+    --red-bg: #F3E4E1;
+    --amber: #B8863B;
+    --amber-bg: #F2E9D6;
+    --slate: #6B7A87;
+    --slate-bg: #E9EDEF;
+    --white: #FFFFFF;
+    --shadow: 0 1px 2px rgba(27,42,56,0.06), 0 4px 14px rgba(27,42,56,0.06);
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background: var(--paper);
+    color: var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image: repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(169,118,47,0.045) 28px);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  h1,h2,h3{ font-family:'Lora', serif; margin:0; color: var(--ink); }
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+
+  /* Header */
+  header{
+    position:sticky; top:0; z-index:20;
+    background: var(--ink);
+    color: var(--paper);
+    padding: calc(14px + env(safe-area-inset-top)) 18px 14px;
+    display:flex; align-items:center; justify-content:space-between;
+    box-shadow: var(--shadow);
+  }
+  header .brand{ display:flex; align-items:baseline; gap:10px; }
+  header .brand .seal{
+    width:34px; height:34px; border-radius:50%;
+    border:1.5px solid var(--brass);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Lora',serif; font-weight:700; color:var(--brass);
+    font-size:15px; flex-shrink:0;
+  }
+  header h1{ font-size:19px; color:var(--paper); font-weight:600; letter-spacing:0.2px; }
+  header .sub{ font-size:11px; color:#A9B4BD; font-family:'IBM Plex Mono',monospace; letter-spacing:0.5px; text-transform:uppercase; }
+  header button.icon-btn{
+    background:none; border:1px solid #3C4E5E; color:var(--paper);
+    padding:8px 10px; border-radius:6px; font-size:12px; cursor:pointer;
+    font-family:'IBM Plex Sans',sans-serif;
+  }
+  header button.icon-btn:hover{ border-color: var(--brass); color: var(--brass); }
+
+  main{ max-width:960px; margin:0 auto; padding:18px 14px 100px; position:relative; z-index:1; }
+
+  /* Dashboard strip */
+  .stats{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+    gap:10px; margin-bottom:20px;
+  }
+  .stat{
+    background:var(--white); border:1px solid var(--paper-line); border-radius:8px;
+    padding:12px 14px; box-shadow: var(--shadow);
+  }
+  .stat .num{ font-family:'Lora',serif; font-size:26px; font-weight:700; color:var(--ink); line-height:1; }
+  .stat .lbl{ font-size:11px; color:var(--slate); text-transform:uppercase; letter-spacing:0.5px; margin-top:5px; font-family:'IBM Plex Mono',monospace;}
+  .stat.alert .num{ color:var(--red); }
+
+  /* Toolbar */
+  .toolbar{
+    display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:14px;
+  }
+  .toolbar input[type=text], .toolbar select{
+    font-family:'IBM Plex Sans',sans-serif; font-size:13.5px;
+    padding:9px 11px; border:1px solid var(--paper-line); border-radius:7px;
+    background:var(--white); color:var(--ink);
+  }
+  .toolbar input[type=text]{ flex:1; min-width:150px; }
+  .toolbar select{ min-width:0; }
+  .btn{
+    font-family:'IBM Plex Sans',sans-serif; font-weight:600; font-size:13.5px;
+    padding:9px 16px; border-radius:7px; border:none; cursor:pointer;
+    background:var(--brass); color:var(--white);
+  }
+  .btn:hover{ background:var(--brass-deep); }
+  .btn.ghost{ background:transparent; border:1px solid var(--paper-line); color:var(--ink-soft); }
+  .btn.ghost:hover{ border-color:var(--brass); color:var(--brass-deep); }
+  .btn.small{ padding:6px 11px; font-size:12px; }
+
+  /* Case register list */
+  .entry{
+    background:var(--white); border:1px solid var(--paper-line); border-radius:9px;
+    margin-bottom:9px; box-shadow: var(--shadow); overflow:hidden;
+    border-left: 4px solid var(--slate);
+  }
+  .entry.status-new{ border-left-color: var(--slate); }
+  .entry.status-booked{ border-left-color: var(--amber); }
+  .entry.status-done{ border-left-color: var(--brass); }
+  .entry.status-active{ border-left-color: var(--green); }
+  .entry.status-won{ border-left-color: #2E5E3B; }
+  .entry.status-lost, .entry.status-not{ border-left-color: var(--red); opacity:0.72; }
+
+  .entry-head{
+    padding:12px 14px; display:flex; align-items:center; gap:10px; cursor:pointer;
+  }
+  .entry-head .docket{ font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--slate); min-width:52px; }
+  .entry-head .name-block{ flex:1; min-width:0; }
+  .entry-head .name{ font-family:'Lora',serif; font-weight:600; font-size:15.5px; color:var(--ink); }
+  .entry-head .meta{ font-size:12px; color:var(--slate); margin-top:2px; }
+  .badge{
+    font-size:10.5px; font-weight:600; padding:4px 9px; border-radius:20px;
+    text-transform:uppercase; letter-spacing:0.4px; white-space:nowrap;
+    font-family:'IBM Plex Mono',monospace;
+  }
+  .badge.status-new{ background:var(--slate-bg); color:var(--slate); }
+  .badge.status-booked{ background:var(--amber-bg); color:var(--amber); }
+  .badge.status-done{ background:var(--amber-bg); color:var(--brass-deep); }
+  .badge.status-active{ background:var(--green-bg); color:var(--green); }
+  .badge.status-won{ background:#DCEADD; color:#2E5E3B; }
+  .badge.status-lost, .badge.status-not{ background:var(--red-bg); color:var(--red); }
+
+  .followup-tag{
+    font-size:11px; font-family:'IBM Plex Mono',monospace; padding:3px 8px; border-radius:5px;
+    margin-top:4px; display:inline-block;
+  }
+  .followup-tag.overdue{ background:var(--red-bg); color:var(--red); }
+  .followup-tag.today{ background:var(--amber-bg); color:var(--brass-deep); }
+  .followup-tag.upcoming{ background:var(--slate-bg); color:var(--slate); }
+
+  .entry-body{
+    display:none; padding:0 14px 14px; border-top:1px solid var(--paper-line);
+  }
+  .entry-body.open{ display:block; }
+  .field-row{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
+  @media(max-width:520px){ .field-row{ grid-template-columns:1fr; } }
+  .field{ display:flex; flex-direction:column; gap:4px; }
+  .field label{ font-size:11px; color:var(--slate); text-transform:uppercase; letter-spacing:0.4px; font-family:'IBM Plex Mono',monospace; }
+  .field input, .field select, .field textarea{
+    font-family:'IBM Plex Sans',sans-serif; font-size:13.5px; padding:8px 10px;
+    border:1px solid var(--paper-line); border-radius:6px; background:var(--paper); color:var(--ink);
+  }
+  .field textarea{ resize:vertical; min-height:60px; }
+
+  .notes-log{ margin-top:12px; }
+  .notes-log .note-item{
+    background:var(--paper); border:1px solid var(--paper-line); border-radius:6px;
+    padding:8px 10px; margin-bottom:6px; font-size:13px;
+  }
+  .notes-log .note-item .ts{ font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--slate); display:block; margin-bottom:3px; }
+  .add-note{ display:flex; gap:6px; margin-top:8px; }
+  .add-note input{ flex:1; }
+
+  .entry-actions{ display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; }
+
+  .empty{
+    text-align:center; padding:60px 20px; color:var(--slate);
+  }
+  .empty h3{ color:var(--ink-soft); margin-bottom:6px; }
+
+  /* Floating add button */
+  .fab{
+    position:fixed; bottom:calc(20px + env(safe-area-inset-bottom)); right:20px; z-index:30;
+    background:var(--brass); color:var(--white); border:none;
+    width:54px; height:54px; border-radius:50%; font-size:26px; cursor:pointer;
+    box-shadow:0 4px 16px rgba(126,90,36,0.4); line-height:1;
+  }
+  .fab:hover{ background:var(--brass-deep); }
+
+  /* Modal */
+  .modal-backdrop{
+    display:none; position:fixed; inset:0; background:rgba(27,42,56,0.5); z-index:50;
+    align-items:flex-end; justify-content:center;
+  }
+  .modal-backdrop.open{ display:flex; }
+  .modal{
+    background:var(--paper); width:100%; max-width:520px; border-radius:14px 14px 0 0;
+    padding:20px; max-height:88vh; overflow-y:auto;
+  }
+  @media(min-width:600px){
+    .modal-backdrop{ align-items:center; }
+    .modal{ border-radius:12px; }
+  }
+  .modal h2{ font-size:18px; margin-bottom:14px; }
+  .modal .field{ margin-top:10px; }
+  .modal-actions{ display:flex; gap:8px; margin-top:18px; }
+
+  footer.hint{
+    text-align:center; font-size:11.5px; color:var(--slate); margin-top:26px; line-height:1.6;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="seal">R</div>
+    <div>
+      <h1>Register</h1>
+      <div class="sub">Client &amp; Lead Docket</div>
+    </div>
+  </div>
+  <button class="icon-btn" onclick="openDataModal()">Backup / Restore</button>
+</header>
+
+<main>
+  <div class="stats" id="stats"></div>
+
+  <div class="toolbar">
+    <input type="text" id="searchInput" placeholder="Search name, phone, notes…" oninput="render()">
+    <select id="statusFilter" onchange="render()">
+      <option value="">All statuses</option>
+      <option value="new">New Inquiry</option>
+      <option value="booked">Consultation Booked</option>
+      <option value="done">Consultation Done</option>
+      <option value="active">Active Client</option>
+      <option value="won">Closed — Won</option>
+      <option value="lost">Closed — Lost</option>
+      <option value="not">Not Interested</option>
+    </select>
+    <select id="platformFilter" onchange="render()">
+      <option value="">All platforms</option>
+      <option>Facebook</option>
+      <option>TikTok</option>
+      <option>Snapchat</option>
+      <option>WhatsApp</option>
+      <option>Referral</option>
+      <option>Walk-in</option>
+      <option>Other</option>
+    </select>
+    <button class="btn ghost small" onclick="toggleSort()">Sort: <span id="sortLabel">Follow-up</span></button>
+  </div>
+
+  <div id="list"></div>
+</main>
+
+<button class="fab" onclick="openEntryModal()" title="Add lead">+</button>
+
+<!-- Entry Add/Edit Modal -->
+<div class="modal-backdrop" id="entryModalBackdrop">
+  <div class="modal">
+    <h2 id="modalTitle">New Lead</h2>
+    <input type="hidden" id="editId">
+    <div class="field">
+      <label>Name</label>
+      <input type="text" id="f_name" placeholder="Client / lead name">
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label>Phone / WhatsApp</label>
+        <input type="text" id="f_phone" placeholder="03xx-xxxxxxx">
+      </div>
+      <div class="field">
+        <label>Platform</label>
+        <select id="f_platform">
+          <option>Facebook</option>
+          <option>TikTok</option>
+          <option>Snapchat</option>
+          <option>WhatsApp</option>
+          <option>Referral</option>
+          <option>Walk-in</option>
+          <option>Other</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label>Issue Type</label>
+        <select id="f_issue">
+          <option>Criminal / FIR</option>
+          <option>Property / Land</option>
+          <option>Civil Litigation</option>
+          <option>Family</option>
+          <option>Corporate</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Status</label>
+        <select id="f_status">
+          <option value="new">New Inquiry</option>
+          <option value="booked">Consultation Booked</option>
+          <option value="done">Consultation Done</option>
+          <option value="active">Active Client</option>
+          <option value="won">Closed — Won</option>
+          <option value="lost">Closed — Lost</option>
+          <option value="not">Not Interested</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label>Date Contacted</label>
+        <input type="date" id="f_dateContacted">
+      </div>
+      <div class="field">
+        <label>Next Follow-up Date</label>
+        <input type="date" id="f_followup">
+      </div>
+    </div>
+    <div class="field">
+      <label>Next Action</label>
+      <input type="text" id="f_nextAction" placeholder="e.g. Call to confirm consultation time">
+    </div>
+    <div class="field">
+      <label>Initial Notes</label>
+      <textarea id="f_notes" placeholder="Case summary, what they need…"></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn" onclick="saveEntry()">Save</button>
+      <button class="btn ghost" onclick="closeEntryModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Backup/Restore Modal -->
+<div class="modal-backdrop" id="dataModalBackdrop">
+  <div class="modal">
+    <h2>Backup &amp; Restore</h2>
+    <p style="font-size:13px; color:var(--ink-soft); line-height:1.6;">
+      Your data is stored only on this device's browser. To use this on another phone/laptop, or to share leads with an assistant, export a backup file and import it there.
+    </p>
+    <div class="modal-actions" style="flex-wrap:wrap;">
+      <button class="btn" onclick="exportJSON()">Export Backup (.json)</button>
+      <button class="btn ghost" onclick="exportCSV()">Export CSV</button>
+    </div>
+    <div class="field" style="margin-top:16px;">
+      <label>Import Backup File</label>
+      <input type="file" id="importFile" accept="application/json" onchange="importJSON(event)">
+    </div>
+    <p style="font-size:11.5px; color:var(--slate); margin-top:8px;">Importing merges with existing data — entries with matching IDs are updated, new ones are added.</p>
+    <div class="modal-actions">
+      <button class="btn ghost" onclick="closeDataModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const STORE_KEY = 'register_leads_v1';
+let leads = [];
+let sortMode = 'followup'; // followup | recent | name
+let openEntryId = null;
+
+function load(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    leads = raw ? JSON.parse(raw) : [];
+  }catch(e){ leads = []; }
+}
+function save(){
+  localStorage.setItem(STORE_KEY, JSON.stringify(leads));
+}
+function uid(){ return 'L' + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+function todayStr(){ return new Date().toISOString().slice(0,10); }
+
+const statusLabels = {
+  new:'New Inquiry', booked:'Consultation Booked', done:'Consultation Done',
+  active:'Active Client', won:'Closed — Won', lost:'Closed — Lost', not:'Not Interested'
+};
+
+function daysDiff(dateStr){
+  if(!dateStr) return null;
+  const d = new Date(dateStr + 'T00:00:00');
+  const t = new Date(todayStr() + 'T00:00:00');
+  return Math.round((d - t) / 86400000);
+}
+
+function renderStats(){
+  const total = leads.length;
+  const activeStatuses = ['new','booked','done','active'];
+  const openLeads = leads.filter(l => activeStatuses.includes(l.status)).length;
+  const overdue = leads.filter(l => l.followup && daysDiff(l.followup) < 0 && !['won','lost','not'].includes(l.status)).length;
+  const won = leads.filter(l => l.status === 'won').length;
+
+  const stats = [
+    {num: total, lbl:'Total Leads'},
+    {num: openLeads, lbl:'Open / In Progress'},
+    {num: overdue, lbl:'Follow-ups Overdue', alert: overdue > 0},
+    {num: won, lbl:'Closed — Won'}
+  ];
+  document.getElementById('stats').innerHTML = stats.map(s =>
+    `<div class="stat ${s.alert?'alert':''}"><div class="num">${s.num}</div><div class="lbl">${s.lbl}</div></div>`
+  ).join('');
+}
+
+function toggleSort(){
+  sortMode = sortMode === 'followup' ? 'recent' : sortMode === 'recent' ? 'name' : 'followup';
+  const labels = {followup:'Follow-up', recent:'Recent', name:'Name'};
+  document.getElementById('sortLabel').textContent = labels[sortMode];
+  render();
+}
+
+function getFiltered(){
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const statusF = document.getElementById('statusFilter').value;
+  const platformF = document.getElementById('platformFilter').value;
+  let arr = leads.filter(l => {
+    if(statusF && l.status !== statusF) return false;
+    if(platformF && l.platform !== platformF) return false;
+    if(q){
+      const hay = (l.name+' '+l.phone+' '+l.notes.map(n=>n.text).join(' ')+' '+l.nextAction).toLowerCase();
+      if(!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  if(sortMode === 'followup'){
+    arr.sort((a,b) => {
+      const da = a.followup ? daysDiff(a.followup) : 9999;
+      const db = b.followup ? daysDiff(b.followup) : 9999;
+      return da - db;
+    });
+  } else if(sortMode === 'recent'){
+    arr.sort((a,b) => (b.dateContacted||'').localeCompare(a.dateContacted||''));
+  } else {
+    arr.sort((a,b) => a.name.localeCompare(b.name));
+  }
+  return arr;
+}
+
+function render(){
+  renderStats();
+  const arr = getFiltered();
+  const list = document.getElementById('list');
+  if(arr.length === 0){
+    list.innerHTML = `<div class="empty"><h3>No entries yet</h3><p>Tap the + button to log your first lead.</p></div>`;
+    return;
+  }
+  list.innerHTML = arr.map((l, idx) => renderEntry(l, idx)).join('');
+}
+
+function followupTagHtml(l){
+  if(!l.followup) return '';
+  const d = daysDiff(l.followup);
+  let cls = 'upcoming', txt = `Follow up ${l.followup}`;
+  if(d < 0){ cls='overdue'; txt = `Overdue ${Math.abs(d)}d — ${l.followup}`; }
+  else if(d === 0){ cls='today'; txt = `Follow up today`; }
+  return `<span class="followup-tag ${cls}">${txt}</span>`;
+}
+
+function renderEntry(l, idx){
+  const isOpen = openEntryId === l.id;
+  const docket = '#' + String(leads.findIndex(x=>x.id===l.id)+1).padStart(3,'0');
+  return `
+  <div class="entry status-${l.status}">
+    <div class="entry-head" onclick="toggleEntry('${l.id}')">
+      <div class="docket mono">${docket}</div>
+      <div class="name-block">
+        <div class="name">${escapeHtml(l.name)||'(no name)'}</div>
+        <div class="meta">${escapeHtml(l.platform)} · ${escapeHtml(l.issue)} ${l.phone? '· '+escapeHtml(l.phone):''}</div>
+        ${followupTagHtml(l)}
+      </div>
+      <span class="badge status-${l.status}">${statusLabels[l.status]}</span>
+    </div>
+    <div class="entry-body ${isOpen?'open':''}" id="body-${l.id}">
+      ${isOpen ? renderEntryBody(l) : ''}
+    </div>
+  </div>`;
+}
+
+function renderEntryBody(l){
+  return `
+    <div class="field-row">
+      <div class="field"><label>Status</label>
+        <select onchange="updateField('${l.id}','status',this.value)">
+          ${Object.keys(statusLabels).map(k=>`<option value="${k}" ${l.status===k?'selected':''}>${statusLabels[k]}</option>`).join('')}
+        </select>
+      </div>
+      <div class="field"><label>Next Follow-up</label>
+        <input type="date" value="${l.followup||''}" onchange="updateField('${l.id}','followup',this.value)">
+      </div>
+    </div>
+    <div class="field">
+      <label>Next Action</label>
+      <input type="text" value="${escapeAttr(l.nextAction)}" onchange="updateField('${l.id}','nextAction',this.value)">
+    </div>
+    <div class="notes-log">
+      <label style="font-size:11px; color:var(--slate); text-transform:uppercase; letter-spacing:0.4px; font-family:'IBM Plex Mono',monospace;">Notes Log</label>
+      ${l.notes.map(n => `<div class="note-item"><span class="ts mono">${n.ts}</span>${escapeHtml(n.text)}</div>`).join('') || '<div class="note-item" style="color:var(--slate);">No notes yet.</div>'}
+      <div class="add-note">
+        <input type="text" id="newNote-${l.id}" placeholder="Add a note…" onkeydown="if(event.key==='Enter')addNote('${l.id}')">
+        <button class="btn small" onclick="addNote('${l.id}')">Add</button>
+      </div>
+    </div>
+    <div class="entry-actions">
+      <button class="btn ghost small" onclick="editEntry('${l.id}')">Edit Details</button>
+      <button class="btn ghost small" onclick="callLead('${l.id}')">Call / WhatsApp</button>
+      <button class="btn ghost small" onclick="deleteEntry('${l.id}')" style="color:var(--red); border-color:var(--red-bg);">Delete</button>
+    </div>
+  `;
+}
+
+function toggleEntry(id){
+  openEntryId = openEntryId === id ? null : id;
+  render();
+}
+
+function updateField(id, field, value){
+  const l = leads.find(x=>x.id===id);
+  if(!l) return;
+  l[field] = value;
+  save();
+  render();
+}
+
+function addNote(id){
+  const input = document.getElementById('newNote-'+id);
+  const text = input.value.trim();
+  if(!text) return;
+  const l = leads.find(x=>x.id===id);
+  l.notes.push({ts: new Date().toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}), text});
+  save();
+  render();
+}
+
+function callLead(id){
+  const l = leads.find(x=>x.id===id);
+  if(l.phone){
+    const digits = l.phone.replace(/[^0-9+]/g,'');
+    window.open('https://wa.me/'+digits.replace(/^0/,'92').replace('+',''), '_blank');
+  }
+}
+
+function deleteEntry(id){
+  if(!confirm('Delete this entry permanently?')) return;
+  leads = leads.filter(x=>x.id!==id);
+  save();
+  render();
+}
+
+/* Add / Edit modal */
+function openEntryModal(){
+  document.getElementById('modalTitle').textContent = 'New Lead';
+  document.getElementById('editId').value = '';
+  ['f_name','f_phone','f_nextAction','f_notes'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('f_platform').value = 'Facebook';
+  document.getElementById('f_issue').value = 'Criminal / FIR';
+  document.getElementById('f_status').value = 'new';
+  document.getElementById('f_dateContacted').value = todayStr();
+  document.getElementById('f_followup').value = '';
+  document.getElementById('entryModalBackdrop').classList.add('open');
+}
+function editEntry(id){
+  const l = leads.find(x=>x.id===id);
+  document.getElementById('modalTitle').textContent = 'Edit Lead';
+  document.getElementById('editId').value = l.id;
+  document.getElementById('f_name').value = l.name;
+  document.getElementById('f_phone').value = l.phone;
+  document.getElementById('f_platform').value = l.platform;
+  document.getElementById('f_issue').value = l.issue;
+  document.getElementById('f_status').value = l.status;
+  document.getElementById('f_dateContacted').value = l.dateContacted;
+  document.getElementById('f_followup').value = l.followup;
+  document.getElementById('f_nextAction').value = l.nextAction;
+  document.getElementById('f_notes').value = '';
+  document.getElementById('entryModalBackdrop').classList.add('open');
+}
+function closeEntryModal(){
+  document.getElementById('entryModalBackdrop').classList.remove('open');
+}
+function saveEntry(){
+  const name = document.getElementById('f_name').value.trim();
+  if(!name){ alert('Please enter a name.'); return; }
+  const editId = document.getElementById('editId').value;
+  const noteText = document.getElementById('f_notes').value.trim();
+
+  if(editId){
+    const l = leads.find(x=>x.id===editId);
+    l.name = name;
+    l.phone = document.getElementById('f_phone').value.trim();
+    l.platform = document.getElementById('f_platform').value;
+    l.issue = document.getElementById('f_issue').value;
+    l.status = document.getElementById('f_status').value;
+    l.dateContacted = document.getElementById('f_dateContacted').value;
+    l.followup = document.getElementById('f_followup').value;
+    l.nextAction = document.getElementById('f_nextAction').value.trim();
+    if(noteText) l.notes.push({ts:new Date().toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}), text:noteText});
+  } else {
+    leads.push({
+      id: uid(),
+      name,
+      phone: document.getElementById('f_phone').value.trim(),
+      platform: document.getElementById('f_platform').value,
+      issue: document.getElementById('f_issue').value,
+      status: document.getElementById('f_status').value,
+      dateContacted: document.getElementById('f_dateContacted').value,
+      followup: document.getElementById('f_followup').value,
+      nextAction: document.getElementById('f_nextAction').value.trim(),
+      notes: noteText ? [{ts:new Date().toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}), text:noteText}] : []
+    });
+  }
+  save();
+  closeEntryModal();
+  render();
+}
+
+/* Backup / Restore */
+function openDataModal(){ document.getElementById('dataModalBackdrop').classList.add('open'); }
+function closeDataModal(){ document.getElementById('dataModalBackdrop').classList.remove('open'); }
+
+function exportJSON(){
+  const blob = new Blob([JSON.stringify(leads, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'register-backup-'+todayStr()+'.json';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function exportCSV(){
+  const headers = ['Name','Phone','Platform','Issue','Status','Date Contacted','Follow-up Date','Next Action','Notes'];
+  const rows = leads.map(l => [
+    l.name, l.phone, l.platform, l.issue, statusLabels[l.status], l.dateContacted, l.followup, l.nextAction,
+    l.notes.map(n=>`[${n.ts}] ${n.text}`).join(' | ')
+  ]);
+  const csv = [headers, ...rows].map(r => r.map(cell => `"${String(cell||'').replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], {type:'text/csv'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'register-backup-'+todayStr()+'.csv';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function importJSON(event){
+  const file = event.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try{
+      const imported = JSON.parse(e.target.result);
+      if(!Array.isArray(imported)) throw new Error('Invalid file');
+      const byId = {};
+      leads.forEach(l => byId[l.id] = l);
+      imported.forEach(l => byId[l.id] = l);
+      leads = Object.values(byId);
+      save();
+      render();
+      alert('Import complete. ' + imported.length + ' entries processed.');
+      closeDataModal();
+    }catch(err){
+      alert('Could not read this file. Make sure it is a Register backup .json file.');
+    }
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+function escapeHtml(s){
+  return String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function escapeAttr(s){ return escapeHtml(s); }
+
+load();
+render();
+
+if('serviceWorker' in navigator){
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(()=>{});
+  });
+}
+</script>
+
+</body>
+</html>

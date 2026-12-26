@@ -1,0 +1,15 @@
+{
+  "name": "Property Transfer Calculator",
+  "short_name": "Property Calc",
+  "description": "Estimate stamp duty, registration, TMA, PLRA, and FBR withholding tax on property transfers in Pakistan.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F3EEE2",
+  "theme_color": "#1C2B1E",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

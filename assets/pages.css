@@ -1,0 +1,48 @@
+/* Calculator and articles. Colours and type come from site.css. */
+[hidden]{display:none!important}
+.lead.short h1{max-width:24ch}
+.lead.short p.say{margin-bottom:0}
+.calc{display:grid;gap:36px}
+@media(min-width:900px){.calc{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}}
+.calc fieldset{border:0;margin:0;padding:0}
+.calc form{display:grid;gap:24px}
+.calc legend,.calc .label{font-weight:600;padding:0;margin-bottom:8px;display:block}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choices label{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 14px;border:2px solid var(--line);cursor:pointer}
+.choices label:has(:checked){border-color:var(--brick);color:var(--brick);font-weight:600}
+.calc input[type=radio],.calc input[type=checkbox]{width:18px;height:18px;margin:0;flex:none;accent-color:var(--brick)}
+.calc select,.calc input[type=text]{width:100%;min-height:50px;padding:10px 12px;border:2px solid var(--gown);border-radius:0;background:#fff;color:var(--gown);font:400 18px/1.4 var(--latin)}
+.calc input#value{font-size:24px;font-weight:600;direction:ltr;text-align:start;font-variant-numeric:tabular-nums}
+html[lang=ur] .calc input#value{text-align:right}
+html[lang=ur] .calc select{font-family:var(--urdu);line-height:2;min-height:58px;padding-block:4px}
+.check{display:flex;align-items:center;gap:12px;min-height:44px;font-weight:600;cursor:pointer}
+.hint{font-size:15px;color:var(--soft);margin-top:6px}
+.result{border-top:6px solid var(--brick);padding-top:18px}
+.result h2{font-size:22px}
+.total{font-size:clamp(36px,9vw,52px);font-weight:700;color:var(--brick);font-variant-numeric:tabular-nums;line-height:1.25;overflow-wrap:anywhere}
+html[lang=ur] .total{line-height:1.8}
+.total small{font-size:18px;color:var(--gown);font-weight:600}
+.words{font-weight:600;margin-bottom:18px}
+.result table{width:100%;border-collapse:collapse;margin-top:26px}
+.result caption{text-align:start;font-weight:700;font-size:20px;padding-bottom:6px;border-bottom:2px solid var(--gown)}
+.result th,.result td{padding:10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.result th{text-align:start;font-weight:400;padding-inline-end:12px}
+.result th small{display:block;font-size:14px;color:var(--soft)}
+.result td{text-align:end;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.result tfoot th,.result tfoot td{font-weight:700;border-bottom:2px solid var(--gown)}
+.note{background:var(--sky);padding:16px 18px;margin-top:22px}
+.note p+p{margin-top:8px}
+.notes{margin-top:56px;max-width:760px}
+
+.list{list-style:none;margin:0;padding:0;max-width:800px}
+.list li{border-top:1px solid var(--line);padding:26px 0}
+.list li:last-child{border-bottom:1px solid var(--line)}
+.list h2{font-size:clamp(22px,3vw,28px);margin-bottom:8px}
+.text .general{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--soft);font-size:15px}
+.text ul+p{margin-top:14px}
+.text ol{margin:0;padding-inline-start:1.3em}
+.text ol li{border:0;padding:4px 0}
+.ur-side{border-top:6px solid var(--brick);padding-top:20px}
+.ur-side img{display:block;width:100%;height:auto;margin-bottom:18px}
+.ur-side p{margin-top:8px}.ur-side .btn{width:100%;margin-top:18px}
+@media(max-width:959px){.side img,.ur-side img{max-width:330px}}

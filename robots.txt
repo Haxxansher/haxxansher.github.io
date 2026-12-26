@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /platform/
 
 Sitemap: https://haxxansher.github.io/sitemap.xml
