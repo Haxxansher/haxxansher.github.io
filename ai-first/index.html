@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI FIRST Open Research: publish work that can be tested</title>
+<meta name="description" content="Free, open research records for anyone. Every record says what would prove it wrong, who did what, and who has checked it.">
+<link rel="canonical" href="https://haxxansher.github.io/ai-first/">
+<meta property="og:type" content="website"><meta property="og:title" content="AI FIRST Open Research"><meta property="og:description" content="Anyone can publish. Every record must say what would prove it wrong."><meta property="og:url" content="https://haxxansher.github.io/ai-first/">
+<link rel="stylesheet" href="ai-first.css"></head><body>
+<header class="top"><a href="./">AI FIRST Open Research</a><a href="#records">Records</a><a href="#publish">Publish</a><a href="https://headless-xbmjxyuvrtr-hasansherraza-140d.wix-site-host.com/">Discovery archive</a></header>
+<main>
+<h1>Publish research that can be tested</h1>
+<p class="lead">Anyone can publish here, from any country, with or without a degree. There is one condition: say what would prove you wrong.</p>
+<p><a class="btn" href="#publish">Publish your research</a><a class="btn alt" href="#records">Read the records</a></p>
+<p lang="ur">آپ کسی بھی ملک سے، ڈگری کے ساتھ یا اس کے بغیر، اپنی تحقیق یہاں شائع کر سکتے ہیں۔ شرط صرف ایک ہے: بتائیں کہ کون سا ثبوت آپ کو غلط ثابت کر دے گا۔</p>
+
+<h2>What every record must contain</h2>
+<ol><li><strong>The claim.</strong> One sentence, in plain words.</li>
+<li><strong>The evidence.</strong> Data, code, sources or observations that others can open.</li>
+<li><strong>What would prove it wrong.</strong> A result that would make you change your mind.</li>
+<li><strong>Who did what.</strong> People and AI tools, each named with their part. A person takes responsibility.</li>
+<li><strong>The check history.</strong> Every test, error and correction stays visible, including failures.</li></ol>
+
+<h2>How a record earns trust</h2>
+<p>Publication here is not a stamp of truth. A record moves up only when somebody checks it.</p>
+<div class="scroll"><table><thead><tr><th>Status</th><th>What it means</th></tr></thead><tbody>
+<tr><td><span class="tag">Open</span></td><td>Complete and published. No independent person has checked it.</td></tr>
+<tr><td><span class="tag">Re-run</span></td><td>An independent person repeated the analysis or code and got the same result.</td></tr>
+<tr><td><span class="tag">Tested</span></td><td>An independent person tested the claim with new data or a new method, and it held.</td></tr>
+<tr><td><span class="tag">Disputed</span></td><td>A check found a problem that has not been resolved.</td></tr>
+<tr><td><span class="tag">Corrected</span></td><td>The author fixed a confirmed error. The old version stays available.</td></tr>
+</tbody></table></div>
+
+<h2 id="records">Records</h2>
+<div class="box"><p><span class="tag">Open</span></p><h3><a href="threshold-of-life/">The Threshold of Life: recovery and memory can come apart</a></h3>
+<p>In a small model of dividing chemical compartments, one kind of network recovers but forgets. Another remembers but cannot survive losing half its contents.</p>
+<p><strong>What would prove it wrong:</strong> a code or calculation error that removes either half of the pattern, or droplets in which both abilities always appear and disappear together.</p>
+<p class="meta">Hassan Raza · Version 0.3 · 28 December 2026 · Checks so far: one AI review, which led to two corrections. No independent human check yet. · <a href="https://github.com/Haxxansher/haxxansher.github.io/tree/main/ai-first/threshold-of-life">Code and data</a></p></div>
+
+<h2 id="publish">Publish your research</h2>
+<p>Fill this in and the page prepares your record. Nothing leaves your device until you choose how to send it.</p>
+<form id="f" novalidate>
+<label for="t">Title</label><input type="text" id="t" maxlength="160" autocomplete="off">
+<label for="n">Your name, or a pen name</label><input type="text" id="n" maxlength="120" autocomplete="name">
+<label for="c">Your claim, in one sentence</label><textarea id="c" maxlength="600"></textarea>
+<label for="e">Evidence</label><p class="hint" id="he">Links to data, code, sources or photographs that others can open.</p><textarea id="e" maxlength="2000" aria-describedby="he"></textarea>
+<label for="w">What would prove you wrong?</label><p class="hint" id="hw">Example: “If ten people repeat this with the same prompt and fewer than half see it, I am wrong.”</p><textarea id="w" maxlength="1000" aria-describedby="hw"></textarea>
+<label for="a">Who did what, including AI tools</label><textarea id="a" maxlength="1000"></textarea>
+<label for="l">Limits and conflicts of interest</label><textarea id="l" maxlength="1000"></textarea>
+<label class="c" style="margin-top:18px"><input type="checkbox" id="k1"><span>This is my own work, or I have permission to publish it, and I take responsibility for it.</span></label>
+<label class="c"><input type="checkbox" id="k2"><span>It contains no private information about anyone, no confidential material and no instructions that could hurt people.</span></label>
+<p><button type="submit">Prepare my record</button></p><p id="msg" class="err" role="alert"></p></form>
+<div id="done" class="box" hidden><h3 tabindex="-1" id="dh">Your record is ready</h3><pre id="rec"></pre>
+<p><button type="button" id="copy">Copy the record</button><a class="btn alt" id="gh" target="_blank" rel="noopener">Submit publicly on GitHub</a><a class="btn alt" href="https://headless-xbmjxyuvrtr-hasansherraza-140d.wix-site-host.com/#discover" target="_blank" rel="noopener">Submit privately to AI FIRST</a></p>
+<p class="hint">GitHub needs a free account, and your submission is visible to everyone at once. For the private route, copy the record first, then paste it into the AI FIRST form.</p><p id="cm" role="status" class="hint"></p></div>
+
+<h2>What happens next</h2>
+<p>An editor checks that the record is complete, lawful and safe. The editor does not decide whether the claim is true. Accepted records are listed here as <strong>Open</strong>, with the submission date. There is no fee. We cannot promise a review time.</p>
+<p>We decline private personal data, copied work, invented evidence, medical advice presented as proven, and anything that could help someone cause harm. A submission date shows when something was sent. It does not prove that nobody had the idea before.</p>
+<p><strong>Before publishing an invention:</strong> public disclosure can affect patent rights in many countries. Take advice first.</p>
+
+<h2>How this fits with other platforms</h2>
+<p>Open publishing is not our invention. <a href="https://www.octopus.ac/">Octopus</a> and <a href="https://www.researchequals.com/">ResearchEquals</a> publish research in smaller steps, and <a href="https://zenodo.org/">Zenodo</a> stores work permanently and gives it a DOI. AI FIRST does not issue DOIs. Our focus is narrower: a clear way to be proved wrong, an honest account of what AI did, and a visible check history.</p>
+</main>
+<footer class="meta">AI FIRST was started by Hassan Raza in Lahore, Pakistan. It is an independent initiative and is not affiliated with any AI company.<br>Found an error? <a href="https://github.com/Haxxansher/haxxansher.github.io/issues/new?title=AI%20FIRST%20correction">Report it</a>.</footer>
+<script>
+const $=i=>document.getElementById(i),need=[['t','a title'],['n','a name'],['c','your claim'],['e','your evidence'],['w','what would prove you wrong'],['a','who did what'],['l','limits and conflicts (write “none known” if there are none)']];
+let text='';
+$('f').addEventListener('submit',ev=>{ev.preventDefault();$('msg').textContent='';need.forEach(([i])=>$(i).removeAttribute('aria-invalid'));
+ const miss=need.find(([i])=>!$(i).value.trim());if(miss){$('msg').textContent='Please add '+miss[1]+'.';$(miss[0]).setAttribute('aria-invalid','true');$(miss[0]).focus();return}
+ if(!$('k1').checked||!$('k2').checked){$('msg').textContent='Please confirm both statements before you continue.';(!$('k1').checked?$('k1'):$('k2')).focus();return}
+ const v=i=>$(i).value.trim();
+ text=`# ${v('t')}\n\nAuthor: ${v('n')}\nPrepared: ${new Date().toISOString().slice(0,10)}\nStatus: Submitted, not yet reviewed\n\n## Claim\n${v('c')}\n\n## Evidence\n${v('e')}\n\n## What would prove this wrong\n${v('w')}\n\n## Who did what\n${v('a')}\n\n## Limits and conflicts of interest\n${v('l')}\n\n## Declarations\nThe author says this is their own work or published with permission, takes responsibility for it, and says it contains no private, confidential or harmful material.\n`;
+ $('rec').textContent=text;const base='https://github.com/Haxxansher/haxxansher.github.io/issues/new?title='+encodeURIComponent('Research record: '+v('t'));
+ const full=base+'&body='+encodeURIComponent(text);$('gh').href=full.length<7000?full:base+'&body='+encodeURIComponent('Paste your copied record here.');$('cm').textContent=full.length<7000?'':'Your record is long. Copy it first, then paste it into GitHub.';
+ $('done').hidden=false;$('dh').focus()});
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(text);$('cm').textContent='Copied.'}catch{const r=document.createRange();r.selectNodeContents($('rec'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('cm').textContent='Your browser blocked copying. The text is selected, so you can copy it now.'}};
+</script></body></html>

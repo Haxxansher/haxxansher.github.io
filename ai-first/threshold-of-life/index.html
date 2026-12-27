@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Threshold of Life: recovery and memory can come apart (v0.3)</title>
+<meta name="description" content="A preliminary research note with open code. In a small model of dividing chemical compartments, one kind of network recovers but forgets, and another remembers but cannot survive losing half its contents.">
+<link rel="canonical" href="https://haxxansher.github.io/ai-first/threshold-of-life/">
+<meta name="citation_title" content="The Threshold of Life: recovery and memory can come apart in a minimal model">
+<meta name="citation_author" content="Raza, Hassan"><meta name="citation_publication_date" content="2026/12/28"><meta name="citation_language" content="en">
+<meta name="citation_technical_report_institution" content="AI FIRST"><meta name="citation_pdf_url" content="https://haxxansher.github.io/ai-first/threshold-of-life/threshold-of-life-v0.3.pdf">
+<meta property="og:type" content="article"><meta property="og:title" content="The Threshold of Life: recovery and memory can come apart"><meta property="og:description" content="A preliminary research note with open code and a model you can run on your phone."><meta property="og:url" content="https://haxxansher.github.io/ai-first/threshold-of-life/">
+<link rel="stylesheet" href="../ai-first.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"The Threshold of Life: recovery and memory can come apart in a minimal model","author":{"@type":"Person","name":"Hassan Raza"},"publisher":{"@type":"Organization","name":"AI FIRST"},"datePublished":"2026-12-28","version":"0.3","inLanguage":"en","creativeWorkStatus":"Preliminary, not peer reviewed","url":"https://haxxansher.github.io/ai-first/threshold-of-life/","about":["origin of life","autocatalysis","bistability","heredity"]}</script>
+</head><body>
+<header class="top"><a href="../">AI FIRST Open Research</a><a href="threshold-of-life-v0.3.pdf">PDF</a><a href="../#publish">Publish yours</a></header>
+<main>
+<h1>The Threshold of Life</h1>
+<p class="lead">Recovery and memory can come apart in a minimal model</p>
+<p class="meta">Hassan Raza · AI FIRST, Lahore, Pakistan<br>Version 0.3 · 28 December 2026 · First note 25 December 2026<br><strong>Preliminary. Not peer reviewed. Computer model only, no laboratory data.</strong></p>
+
+<div class="box"><h2 style="margin-top:0">Summary</h2>
+<p>Is there one threshold where chemistry becomes able both to repair itself and to pass something on? Earlier versions of this note leaned towards one shared threshold. This version tests the idea in a small model, and the model points the other way.</p>
+<p>We placed two competing self-sustaining networks inside compartments that grow and divide, and compared two growth rules at the same loss rate. With the simple rule, every compartment survived losing half its molecules, but after 50 divisions its lines had forgotten which network they started with. With the cooperative rule, every undisturbed line kept its identity for 50 divisions, yet none survived losing half its molecules.</p>
+<p>So in this model, surviving a large shock and remembering a state do not have to come together. That does not show what happened on the early Earth. It is a reason for experiments to measure the two separately.</p></div>
+
+<h2>The question</h2>
+<p>The atoms in a living cell follow the same physical laws as those in a stone. What changes when chemistry begins to sustain itself, and could we measure that change before deciding whether to call the system alive?</p>
+<p>We separate three abilities that are often discussed together:</p>
+<ul><li><strong>Recovery:</strong> after a sudden loss, the network builds itself back up.</li><li><strong>Memory:</strong> a descendant’s state can be predicted from its ancestor’s state, even in the same environment.</li><li><strong>Open-ended evolution:</strong> new inherited traits can keep appearing. This model does not test it.</li></ul>
+
+<h2>What earlier work says</h2>
+<p><strong>A definition, not an experiment.</strong> Ruiz-Mirazo, Peretó and Moreno (2004) proposed defining life through both autonomy and open-ended evolution [1].</p>
+<p><strong>Growth without inheritance.</strong> Adamala and Szostak (2013) showed that a simple catalyst inside a fatty-acid vesicle can help it grow at the expense of its neighbours. They say plainly that the catalyst is not heritable, so their system cannot yet evolve [2].</p>
+<p><strong>Inheritance with borrowed machinery.</strong> Mizuuchi and colleagues (2022) watched one RNA diversify into five coexisting lineages, three hosts and two parasites. The RNA relied on a reconstituted <em>E. coli</em> translation system and fresh supplies each round, so it was not self-sustaining chemistry [3].</p>
+<p><strong>Chemistry with two stable states.</strong> Semenov and colleagues (2016) built a network of small organic molecules that can switch between two states and oscillate, without enzymes [4].</p>
+<p><strong>The case against.</strong> Vasas, Szathmáry and Santos (2010) analysed one well-known model of self-sustaining molecular assemblies and found that selection could not maintain the fitter ones [5].</p>
+<p><strong>The closest work to ours.</strong> Matsubara and colleagues studied autocatalytic networks in growing and dividing compartments. They found that two inheritable states need a growth law that is not simply proportional [6]. Iván, Szilágyi and Szathmáry (2026) modelled two interacting networks whose alternative states can persist in reproducing compartments [7]. The link between two stable states and chemical inheritance is therefore <strong>their finding, not ours</strong>. What we add is a small, open test that measures recovery and memory side by side.</p>
+
+<h2>The model</h2>
+<p>Version 0.2 had one network that was either on or off. An “off” network is dead, so that switch could not show inheritance between two living states. Here there are two networks, A and B, and either can keep a compartment active. They share the same food. Let <em>a</em> and <em>b</em> be their concentrations.</p>
+<div class="box"><p><strong>Simple rule</strong></p><p class="eq">growth of A = (a + 0.01 b)(1 − a − b)</p><p><strong>Cooperative rule</strong></p><p class="eq">growth of A = (a² + 0.01 b)(1 − a − b)</p><p>B follows the same rule with the letters swapped. Each network loses material at rate <em>d</em>, which includes dilution as the compartment grows. The small 0.01 term lets each network occasionally produce a little of the other.</p></div>
+<p>Each compartment doubles in volume over 20 time units and then splits. Every molecule goes to one daughter or the other by chance. We follow one daughter each time. Molecules are counted one by one, so small compartments are noisy. The size <em>N</em> sets the scale: a concentration of 1 means <em>N</em> molecules in a newly divided compartment.</p>
+<p><strong>Memory</strong> is the share of surviving lines in which the network that dominated at the start still dominates. Guessing would score 50%.</p>
+<p><strong>Recovery</strong> is tested in pairs. After five divisions we copy a compartment. One copy loses half its molecules at random and the other is left alone. We then ask how many of each are still alive ten divisions later. The untouched copies show what would have happened anyway.</p>
+
+<h2>Result 1: the two abilities come apart</h2>
+<p>This is the clearest case, with large compartments (size 2,000) and loss 0.23 for both rules.</p>
+<div class="scroll"><table><thead><tr><th>Rule</th><th class="n">Survive being halved</th><th class="n">Survive untouched</th><th class="n">Remember after 50 divisions</th></tr></thead><tbody><tr><td>Simple</td><td class="n">100%</td><td class="n">100%</td><td class="n">51.0%</td></tr><tr><td>Cooperative</td><td class="n">0%</td><td class="n">100%</td><td class="n">100%</td></tr></tbody></table></div>
+<p class="meta">400 lines per rule. The second program, with 100 lines per rule, gave the same pattern: 1 of 100 halved cooperative copies survived.</p>
+<p>Under the cooperative rule, a compartment can hold its state through ordinary growth and division but collapses after one large loss. Part of this can be calculated. Without noise or cross-production, a single cooperative network has a high level (1 + √(1 − 4<em>d</em>))/2 and a danger level (1 − √(1 − 4<em>d</em>))/2. Losing half is fatal once half the high level falls below the danger level, which happens when <em>d</em> is above 2/9, or about 0.222. The high level itself lasts until <em>d</em> reaches 0.25. Between those values a network can hold its state but cannot survive being halved.</p>
+
+<h2>Result 2: one rule forgets, the other remembers</h2>
+<figure><svg viewBox="0 0 420 290" role="img" aria-label="Memory over 50 divisions. The cooperative rule stays at 100 percent. The simple rule falls to 54 percent, close to the 50 percent expected from guessing."><rect width="420" height="290" fill="#fff"/><line x1="48" x2="404" y1="244.0" y2="244.0" stroke="#e3e7e2"/><text x="40" y="249.0" font-size="15" text-anchor="end">40%</text><line x1="48" x2="404" y1="168.0" y2="168.0" stroke="#e3e7e2"/><text x="40" y="173.0" font-size="15" text-anchor="end">60%</text><line x1="48" x2="404" y1="92.0" y2="92.0" stroke="#e3e7e2"/><text x="40" y="97.0" font-size="15" text-anchor="end">80%</text><line x1="48" x2="404" y1="16.0" y2="16.0" stroke="#e3e7e2"/><text x="40" y="21.0" font-size="15" text-anchor="end">100%</text><text x="48.0" y="266" font-size="15" text-anchor="middle">0</text><text x="119.2" y="266" font-size="15" text-anchor="middle">10</text><text x="190.4" y="266" font-size="15" text-anchor="middle">20</text><text x="261.6" y="266" font-size="15" text-anchor="middle">30</text><text x="332.8" y="266" font-size="15" text-anchor="middle">40</text><text x="404.0" y="266" font-size="15" text-anchor="middle">50</text><text x="226.0" y="286" font-size="15" text-anchor="middle">Divisions</text><line x1="48" x2="404" y1="206.0" y2="206.0" stroke="#6b7a80" stroke-width="1.5" stroke-dasharray="5 5"/><text x="56" y="226.0" font-size="15">Guessing (50%)</text><polyline points="48.0,16.0 55.1,16.0 83.6,16.0 119.2,16.0 190.4,16.0 404.0,16.0" fill="none" stroke="#257de0" stroke-width="2.5" stroke-linejoin="round"/><circle cx="55.1" cy="16.0" r="5" fill="#257de0" stroke="#fff" stroke-width="2"><title>Cooperative rule, after 1 divisions: 100.0%</title></circle><circle cx="83.6" cy="16.0" r="5" fill="#257de0" stroke="#fff" stroke-width="2"><title>Cooperative rule, after 5 divisions: 100.0%</title></circle><circle cx="119.2" cy="16.0" r="5" fill="#257de0" stroke="#fff" stroke-width="2"><title>Cooperative rule, after 10 divisions: 100.0%</title></circle><circle cx="190.4" cy="16.0" r="5" fill="#257de0" stroke="#fff" stroke-width="2"><title>Cooperative rule, after 20 divisions: 100.0%</title></circle><circle cx="404.0" cy="16.0" r="5" fill="#257de0" stroke="#fff" stroke-width="2"><title>Cooperative rule, after 50 divisions: 100.0%</title></circle><polyline points="48.0,16.0 55.1,16.0 83.6,43.9 119.2,86.9 190.4,146.3 404.0,190.4" fill="none" stroke="#f47230" stroke-width="2.5" stroke-linejoin="round"/><circle cx="55.1" cy="16.0" r="5" fill="#f47230" stroke="#fff" stroke-width="2"><title>Simple rule, after 1 divisions: 100.0%</title></circle><circle cx="83.6" cy="43.9" r="5" fill="#f47230" stroke="#fff" stroke-width="2"><title>Simple rule, after 5 divisions: 92.7%</title></circle><circle cx="119.2" cy="86.9" r="5" fill="#f47230" stroke="#fff" stroke-width="2"><title>Simple rule, after 10 divisions: 81.3%</title></circle><circle cx="190.4" cy="146.3" r="5" fill="#f47230" stroke="#fff" stroke-width="2"><title>Simple rule, after 20 divisions: 65.7%</title></circle><circle cx="404.0" cy="190.4" r="5" fill="#f47230" stroke="#fff" stroke-width="2"><title>Simple rule, after 50 divisions: 54.1%</title></circle><text x="233.1" y="42.0" font-size="16" font-weight="600">Cooperative rule</text><text x="204.6" y="118.6" font-size="16" font-weight="600">Simple rule</text></svg><figcaption>Share of surviving lines still dominated by their original network. Loss 0.16, size 50, 2,000 lines per rule. Chance alone can move a point by about 2 percentage points either way.</figcaption></figure>
+<p>All simple-rule lines survived 50 divisions, but their memory faded almost to guessing. Of the cooperative lines, 99.9% survived and every survivor kept its identity.</p>
+<p>Ignoring noise, the gap in concentration between A and B under the simple rule shrinks at a rate close to 2 × 0.01 × <em>d</em>. At loss 0.16 that gap halves about every 11 divisions.</p>
+
+<h2>Result 3: small compartments blur the line</h2>
+<div class="scroll"><table><thead><tr><th>Rule</th><th class="n">Loss</th><th class="n">Survive being halved</th><th class="n">Survive untouched</th><th class="n">Alive and remem&shy;bering</th></tr></thead><tbody><tr><td>Simple</td><td class="n">0.12</td><td class="n">100%</td><td class="n">100%</td><td class="n">90.0%</td></tr><tr><td>Simple</td><td class="n">0.16</td><td class="n">100%</td><td class="n">100%</td><td class="n">84.2%</td></tr><tr><td>Simple</td><td class="n">0.20</td><td class="n">100%</td><td class="n">100%</td><td class="n">76.6%</td></tr><tr><td>Simple</td><td class="n">0.24</td><td class="n">100%</td><td class="n">100%</td><td class="n">70.5%</td></tr><tr><td>Cooperative</td><td class="n">0.12</td><td class="n">100%</td><td class="n">100%</td><td class="n">100%</td></tr><tr><td>Cooperative</td><td class="n">0.16</td><td class="n">100%</td><td class="n">100%</td><td class="n">100%</td></tr><tr><td>Cooperative</td><td class="n">0.20</td><td class="n">85.5%</td><td class="n">100%</td><td class="n">100%</td></tr><tr><td>Cooperative</td><td class="n">0.24</td><td class="n">0.2%</td><td class="n">17.2%</td><td class="n">17.1%</td></tr></tbody></table></div>
+<p class="meta">Size 200. Survival is counted ten divisions after the test. The last column counts untouched lines that are both alive and remembering, so extinct lines are not hidden.</p>
+<p>At size 200 and loss 0.24, most cooperative lines die out even when nothing disturbs them, because random division alone is enough to push them over the edge.</p>
+
+<h2 class="noprint">Try it</h2>
+<div class="box noprint" id="try"><p>This runs 200 compartments for 30 divisions on your own device.</p>
+<label for="rule">Growth rule</label><select id="rule"><option value="0">Simple</option><option value="1" selected>Cooperative</option></select>
+<label for="loss">Loss</label><select id="loss"><option>0.12</option><option selected>0.16</option><option>0.20</option><option>0.24</option></select>
+<label for="size">Compartment size</label><select id="size"><option>20</option><option selected>50</option><option>100</option><option>200</option></select>
+<p><button id="run">Run the model</button></p><p id="out" role="status" aria-live="polite">Press the button to see the result.</p></div>
+
+<h2>What this does not show</h2>
+<ul><li><strong>It is a toy.</strong> A and B are not real molecules, and the rates were chosen, not measured.</li>
+<li><strong>Memory here is one choice out of two.</strong> No new traits can appear, so this is not open-ended evolution.</li>
+<li><strong>The simple rule can seem to remember.</strong> With no cross-production at all, 95% of simple-rule lines kept their starting network after 50 divisions, mainly because a network that disappears can never return. The forgetting depends on some cross-production.</li>
+<li><strong>Size matters.</strong> At size 20 and loss 0.16, only 49% of cooperative lines survived 50 divisions.</li>
+<li><strong>Memory still needs some recovery.</strong> The cooperative rule remembers because it corrects the small disturbances caused by each division. What it cannot do near the limit is survive a large one. The separation is between memory and surviving a large shock.</li>
+<li><strong>Results depend on the shock.</strong> A loss of 20% or 80% would give different numbers from a loss of half.</li>
+<li><strong>Our reading is incomplete.</strong> For reference 7 we could open only the abstract and public summaries. This is not a full review of the field.</li></ul>
+
+<h2>What would prove us wrong</h2>
+<p>The claim is that memory and surviving a large shock can be separated. These results would count against it:</p>
+<ol><li>An error in the code or the calculation that removes either half of the pattern.</li><li>A proof that realistic chemical networks able to recover must also remember, or the reverse.</li><li>Laboratory compartments in which both abilities always appear and disappear at the same loss rate.</li></ol>
+<p>A useful experiment would take a chemical network with two active states, place it in droplets, and measure two things at each dilution rate: how many droplets recover after losing half their contents, and how well a droplet’s state predicts its descendants’ state.</p>
+
+<h2>Check the work</h2>
+<ul><li><a href="two_networks.c">two_networks.c</a>: the main program. It reproduces the results file exactly.</li><li><a href="results.csv">results.csv</a>: every setting we ran, including different division times and cross-production rates.</li><li><a href="model.mjs">model.mjs</a> and <a href="check.mjs">check.mjs</a>: the model written again in JavaScript with a different random generator. Across 40 comparisons, the largest difference was 2.2 standard errors, which is within the range expected by chance.</li></ul>
+<p>Both programs were written by the same AI system, so this check can catch coding slips but not a shared misunderstanding. <strong>No independent person has checked this work yet.</strong> <a href="https://github.com/Haxxansher/haxxansher.github.io/issues/new?title=Check%3A%20The%20Threshold%20of%20Life%20v0.3&body=What%20I%20checked%3A%0A%0AWhat%20I%20found%3A%0A%0AEvidence%20or%20code%3A%0A%0AConflicts%20of%20interest%3A%0A">Report a check or an error</a>.</p>
+
+<h2>Who did what</h2>
+<p>Hassan Raza started the project, chose the question and directed the work. ChatGPT (OpenAI) helped with versions 0.1 and 0.2, and reviewed a draft of this version. That review found that the first simulation did not time random events exactly and that the first recovery test was unfair. Both were corrected and every result was run again. Claude (Anthropic) reviewed version 0.2, proposed the two-network test, wrote and ran the code, and drafted this version. AI systems are not authors and cannot take responsibility for the work.</p>
+
+<h2>What changed from version 0.2</h2>
+<ul><li>The working idea of one shared threshold is no longer favoured.</li><li>One on/off network is replaced by two active networks that grow and divide.</li><li>The 2004 paper is described as a definition instead of an experiment.</li><li>The limits of the 2013 and 2022 experiments are stated, and references 4 to 7 are added.</li></ul>
+
+<h2 lang="ur">خلاصہ</h2>
+<p lang="ur">یہ ایک ابتدائی تحقیقی نوٹ ہے، جس کا ابھی ماہرین نے جائزہ نہیں لیا۔ سوال یہ ہے کہ کیا کیمیائی نظام میں خود کو بحال کرنے اور اپنی حالت اگلی نسل تک پہنچانے کی صلاحیت ایک ساتھ پیدا ہوتی ہے؟ ہمارے سادہ کمپیوٹر ماڈل میں یہ دونوں الگ الگ نکلیں: ایک نظام بحال ہو جاتا ہے مگر بھول جاتا ہے، دوسرا یاد رکھتا ہے مگر زیادہ نقصان پر بحال نہیں ہو پاتا۔ یہ زندگی کے آغاز کا ثبوت نہیں، بلکہ تجربہ گاہ میں جانچنے کے لیے ایک واضح سوال ہے۔</p>
+
+<h2>References</h2>
+<ol class="refs">
+<li>Ruiz-Mirazo K, Peretó J, Moreno A. A universal definition of life: autonomy and open-ended evolution. <em>Origins of Life and Evolution of the Biosphere</em>, 2004. <a href="https://doi.org/10.1023/B:ORIG.0000016440.53346.dc">doi:10.1023/B:ORIG.0000016440.53346.dc</a></li>
+<li>Adamala K, Szostak JW. Competition between model protocells driven by an encapsulated catalyst. <em>Nature Chemistry</em> 5, 495–501, 2013. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4041014/">Free full text</a></li>
+<li>Mizuuchi R, Furubayashi T, Ichihashi N. Evolutionary transition from a single RNA replicator to a multiple replicator network. <em>Nature Communications</em> 13, 1460, 2022. <a href="https://doi.org/10.1038/s41467-022-29113-x">doi:10.1038/s41467-022-29113-x</a></li>
+<li>Semenov SN, et al. Autocatalytic, bistable, oscillatory networks of biologically relevant organic reactions. <em>Nature</em> 537, 656–660, 2016. <a href="https://doi.org/10.1038/nature19776">doi:10.1038/nature19776</a></li>
+<li>Vasas V, Szathmáry E, Santos M. Lack of evolvability in self-sustaining autocatalytic networks constraints metabolism-first scenarios for the origin of life. <em>PNAS</em> 107, 1470–1475, 2010. <a href="https://doi.org/10.1073/pnas.0912628107">doi:10.1073/pnas.0912628107</a></li>
+<li>Matsubara YJ, Ameta S, Thutupalli S, Nghe P, Krishna S. Conditions for Darwinian evolution in compartmentalized autocatalytic reaction networks. arXiv preprint. <a href="https://arxiv.org/abs/2211.03155">arXiv:2211.03155</a></li>
+<li>Iván A, Szilágyi A, Szathmáry E. Bistability of compartmentalized autocatalytic systems at the dawn of hereditary variation. <em>PNAS</em> 123(39), e2621400123, 2026. <a href="https://doi.org/10.1073/pnas.2621400123">doi:10.1073/pnas.2621400123</a></li></ol>
+
+<h2>How to cite</h2>
+<p>Raza H. <em>The Threshold of Life: recovery and memory can come apart in a minimal model.</em> AI FIRST research note, version 0.3, 28 December 2026. https://haxxansher.github.io/ai-first/threshold-of-life/</p>
+</main>
+<footer class="meta"><a href="../">AI FIRST Open Research</a> · <a href="https://headless-xbmjxyuvrtr-hasansherraza-140d.wix-site-host.com/threshold-of-life.html">Version 0.2 on the AI FIRST archive</a><br>You may link to, quote and test this work with credit.</footer>
+<script type="module">
+import {life,cut} from './model.mjs';
+const $=i=>document.getElementById(i);
+$('run').onclick=async()=>{const coop=$('rule').value==='1',d=+$('loss').value,N=+$('size').value,p={N,d,T:20,e:.01,coop},q=coop?(1+Math.sqrt(1-4*d))/2:1-d;
+ $('run').disabled=true;const M=200,G=30,s=[];for(let m=0;m<M;m++){const h=Math.round(.95*q*N),l=Math.round(.05*q*N);s.push(m%2?[l,h]:[h,l])}
+ let al,same;for(let g=1;g<=G;g++){al=0;same=0;for(let m=0;m<M;m++){s[m]=cut(life(s[m],p));const[a,b]=s[m];if(a+b){al++;same+=a===b?.5:((a>b)===(m%2===0)?1:0)}}
+  $('out').textContent='Division '+g+' of '+G+'…';await new Promise(r=>setTimeout(r))}
+ $('out').textContent=al?`After ${G} divisions, ${al} of ${M} lines survived. ${Math.round(100*same/al)}% of the survivors still had their original network in charge. Guessing would give 50%.`:`After ${G} divisions, all ${M} lines had died out.`;$('run').disabled=false};
+</script></body></html>
