@@ -5,7 +5,7 @@
   updates.py from-issue      add or change the post in the GitHub issue that started the workflow
   updates.py sync-facebook   add new posts from the Facebook Page (needs FB_PAGE_TOKEN)
 
-Each post is one text file in content/updates/. Delete a file to remove its page.
+Each post is one text file in content/updates/, named after its web address. Delete a file to remove its page.
 Add the line "undated: yes" to a file's header to leave its dates off the website.
 """
 import html, json, os, re, shutil, sys, urllib.error, urllib.parse, urllib.request

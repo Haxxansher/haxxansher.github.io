@@ -23,7 +23,7 @@ jobs:
     timeout-minutes: 10
     env:
       GH_TOKEN: ${{ github.token }}
-      REPORT: ${{ runner.temp }}/report.txt
+      REPORT: /tmp/legal-update-report.txt
       ISSUE: ${{ github.event.issue.number }}
     steps:
       - uses: actions/checkout@v4
