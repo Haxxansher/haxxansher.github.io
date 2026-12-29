@@ -1,0 +1,40 @@
+name: New legal update
+description: Publish a post on the website. Only posts by the site owner are published.
+title: "Legal update"
+body:
+  - type: markdown
+    attributes:
+      value: Everything here is public. Leave out client names, CNIC numbers and case details that identify anyone.
+  - type: textarea
+    id: post
+    attributes:
+      label: Post
+      description: Paste your Facebook post in Urdu, English or Roman Urdu.
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: Title
+      description: Optional. If empty, the first line of the post is used.
+  - type: dropdown
+    id: topic
+    attributes:
+      label: Topic
+      description: Optional. If empty, it is chosen from the words in the post.
+      options:
+        - Cybercrime and digital privacy
+        - FIA, offloading and travel
+        - Passport and visa
+        - INTERPOL Silver Notice
+        - INTERPOL notices
+        - Criminal cases and bail
+        - Property and inheritance
+        - Family and guardianship
+        - Service, consumer and other matters
+        - High Court and constitutional matters
+  - type: input
+    id: facebook
+    attributes:
+      label: Facebook link
+      description: Optional.

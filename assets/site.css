@@ -222,3 +222,34 @@ html[lang=ur] form.card .copy{font-family:var(--urdu);line-height:2}
 
 /* Soft fade between pages */
 @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+
+/* Legal updates */
+.posts{list-style:none;margin:28px 0 0;padding:0}
+.text .posts{margin-top:0}
+.posts li,.text .posts li{padding:24px 0;border-top:1px solid var(--line);max-width:none;font-family:var(--latin)}
+.posts li:last-child{border-bottom:1px solid var(--line)}
+.posts li:not([lang=ur]){line-height:1.6}
+.posts li[lang=ur]{font-family:var(--urdu)}
+.lead p.say:lang(ur){line-height:2.2}
+.posts li[hidden]{display:none}
+.posts a{text-decoration:none}.posts a:hover{text-decoration:underline}
+.posts h2,.posts h3{font-size:clamp(21px,2.6vw,27px);line-height:1.25;margin:0 0 8px;color:var(--brick);max-width:34ch}
+.posts li[lang=ur] :is(h2,h3){line-height:2}
+.posts .when{margin-top:8px;font-size:15px;color:var(--soft)}
+.posts+.btns{margin-top:28px}
+.find{display:grid;gap:18px;margin-bottom:12px}
+@media(min-width:760px){.find{grid-template-columns:2fr 1fr}}
+.find :is(input,select){width:100%;font:400 17px/1.5 var(--latin);padding:12px 14px;min-height:52px;border:1px solid var(--gown);border-radius:0;background:#fff;color:var(--gown)}
+.lead h1.long{font-size:clamp(30px,4.6vw,50px);max-width:26ch}
+.lead h1.long:lang(ur){font-size:clamp(26px,3.8vw,42px)}
+.lead h1.long+.say{margin-bottom:0}
+.lead .say+.say{margin-top:-8px}
+.post{overflow-wrap:anywhere}
+.post>*+*{margin-top:18px}
+.post h2{margin-top:36px}
+.post>ul{margin-top:18px}
+.post>ol{margin:18px 0 0;padding-inline-start:1.6em}
+.post ol li{border:0;padding:6px 0}.post ol li:last-child{border:0}
+.pic{display:block;max-width:100%;max-height:640px;height:auto}
+.note{margin-top:36px;padding:18px 20px;background:var(--sky);font-size:16px}
+.src{margin-top:18px}

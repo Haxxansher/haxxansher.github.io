@@ -1,0 +1,59 @@
+name: Legal updates
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  issues:
+    types: [opened, edited]
+  push:
+    branches: [main]
+    paths: ['content/updates/**', 'tools/updates.py']
+permissions:
+  contents: write
+  issues: write
+  pages: write
+concurrency:
+  group: legal-updates
+  cancel-in-progress: false
+jobs:
+  publish:
+    # Only the owner's own issues are published.
+    if: github.event_name != 'issues' || github.event.issue.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPORT: ${{ runner.temp }}/report.txt
+      ISSUE: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Read the post from the issue
+        if: github.event_name == 'issues'
+        run: python3 tools/updates.py from-issue
+      - name: Read new Facebook posts
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: python3 tools/updates.py sync-facebook
+      - name: Build the pages
+        run: python3 tools/updates.py build
+      - name: Publish
+        run: |
+          git add -A
+          if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publish legal updates"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          # A push made by a workflow does not start a Pages build by itself.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Reply on the issue
+        if: github.event_name == 'issues'
+        run: |
+          if [ -f "$REPORT" ]; then
+            gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body-file "$REPORT"
+            gh issue close "$ISSUE" --repo "$GITHUB_REPOSITORY" || true
+          fi
