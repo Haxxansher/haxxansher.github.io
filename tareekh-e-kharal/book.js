@@ -1,5 +1,6 @@
 const $ = s => document.querySelector(s);
 const text = $('#text'), scan = $('#scan'), go = $('#go');
+const en = document.documentElement.lang === 'en';
 let view = 'text';
 const target = n => view === 'text' ? document.getElementById('p' + (n == 3 ? 2 : n)) : document.getElementById('s' + n);
 function show(v) {
@@ -23,5 +24,5 @@ const watch = () => document.querySelectorAll('.pg, .scan').forEach(s => io.obse
 watch();
 $('#copy').addEventListener('click', async e => {
   const b = e.currentTarget, url = document.querySelector('link[rel=canonical]').href;
-  try { await navigator.clipboard.writeText(url); b.textContent = 'لنک کاپی ہو گیا'; } catch { prompt('یہ لنک کاپی کریں', url); }
+  try { await navigator.clipboard.writeText(url); b.textContent = en ? 'Link copied' : 'لنک کاپی ہو گیا'; } catch { prompt(en ? 'Copy this link' : 'یہ لنک کاپی کریں', url); }
 });

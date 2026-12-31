@@ -1,0 +1,15 @@
+body{font:400 1.22rem/1.62 "Crimson Text",Georgia,serif}
+h1,h2,.subt,.by,.pull{font-family:Cardo,Georgia,serif;font-weight:400}
+h1{font-size:2.5rem;line-height:1.15;margin-bottom:.5rem}.subt{line-height:1.4;font-style:italic}.by{line-height:1.5;margin-top:.6rem}
+h2{font-size:1.85rem;line-height:1.25;margin-bottom:.8rem;text-wrap:balance}.pull{font-size:1.4rem;line-height:1.5}
+.pg h3{font-size:1.22rem;line-height:1.4}.pg .band{line-height:1.5;padding:.45rem .9rem}.pg blockquote{font:400 1.18rem/1.5 "Crimson Text",Georgia,serif}
+.ref,.no,.fine{line-height:1.5}.pg .ref{margin-top:1.5rem}.no{text-align:right}.toc a{padding:.55rem 0}
+.tabs button,select{font-family:"Crimson Text",Georgia,serif}[lang=ur],.ur{font-family:"Noto Naskh Arabic",serif}
+.orig{font:600 1.3rem/1.9 "Noto Naskh Arabic",serif;color:var(--rust);text-align:right}
+.plaque{font:400 1.7rem/2.5 "Noto Nastaliq Urdu",serif;text-align:center;color:#0b4f4a;border:3px double #b98a4b;padding:1.5rem 1rem 2.2rem;margin:0 0 1.4rem}
+.pg figure{margin:0 0 1.3rem}.pg figure img{margin:auto}.author img{width:16rem}.src{padding-left:2.1rem;position:relative}.n{position:absolute;left:0;font-weight:600;color:var(--rust)}
+.cite{border-left:3px solid #b98a4b;background:#e4efe9;padding:.55rem .9rem;margin:0 0 1.2rem;font-style:italic}a.x{color:#0b5c55;text-decoration:underline;text-underline-offset:.2em}.o{color:var(--rust)}.v{color:#74406f}.ed{font-style:italic}
+table{border-collapse:collapse;width:100%;margin:0 0 1.2rem;font-size:1.08rem}td,th{text-align:left;padding:.4rem .5rem;border-bottom:1px solid var(--line)}th{color:#0a5450}
+.qr{display:flex;gap:1.2rem;align-items:center}.qr img{width:7rem;flex:none}.form div{border-bottom:1px solid #b98a4b;padding-bottom:1.6rem;margin-bottom:.7rem}
+.cite,.src,.pg p{overflow-wrap:anywhere}
+@media(min-width:48rem){.in{text-align:left}h1{font-size:3.5rem}}
